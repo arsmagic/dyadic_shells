@@ -7,13 +7,15 @@ surface a human (or a second machine) has to trust, the way the ETH formalizatio
 This is not about the ETH *result* (irrelevant to factorization) — only its
 *method of presentation*, which is state-of-the-art and directly applicable.
 
-> **Status of this kit.** The `.lean` files are DRAFTS. They could not be compiled
-> in the environment that produced them (no Lean toolchain + a full Mathlib build).
-> Statements were transcribed from the actual signatures in your proof files, but
-> every file must pass `lake build` on your pinned toolchain before use, and the
-> `Solution.lean` glue (see below) is the part most likely to need adjustment.
+> **Status: implemented.** The kit described here is built and run in CI. `MainResults.lean` (six statements:
+> `Prop31`, `Prop41`, `Prop42`, `Target4MilestoneA/B/C`), `Challenge.lean`, `Solution.lean`, `PaperIndex.lean` and
+> `comparator.json` (second kernel `nanoda`) compile against Lean v4.33.1 and Mathlib `0df444a…`; the CI comparator job
+> passes, and only `propext`, `Classical.choice`, `Quot.sound` are used. The text below is kept as design rationale: the
+> gap analysis and the step plan describe the situation at the original pin (Lean/Mathlib v4.24.0, four claims) and
+> are **historical**. Current scope: [README.md](./README.md); per-statement table: [THEOREM_REGISTRY.md](./THEOREM_REGISTRY.md).
+> The comparator covers only the six listed statements; other results of v11.11.04 are kernel-built and axiom-audited.
 
-## Gap analysis: your repo vs. the `eth/` reference
+## Gap analysis: your repo vs. the `eth/` reference (historical; all items since closed)
 
 | `eth/` element | `dyadic_shells/formal` today | Verdict |
 |---|---|---|

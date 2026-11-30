@@ -1,5 +1,5 @@
 /-
-Target 4, milestone C (Theorem 3 of v11.7.23). The hyperbolic sieve modulo 2^e.
+Target 4, milestone C (Theorem 3 of v11.7.23 and v11.11.04). The hyperbolic sieve modulo 2^e.
 
 `hyperbolicSieveSet N k` over `ZMod M` is Hittmeir's `L_{N,M,k} = {k·x + y : x·y = N}`.
 For odd `N, k` and `M = 2^e` the main identity is the doubled form of Theorem 3:

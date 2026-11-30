@@ -1,8 +1,8 @@
 /-
-Dyadic Shells — Challenge file (DRAFT). What is CLAIMED: four statements, with
+Dyadic Shells — Challenge file. What is CLAIMED: six statements, with
 `sorry` in place of their proofs. This file imports `MainResults` alone, and that
 file imports Mathlib alone. So whoever has read `MainResults.lean` knows exactly
-what these four statements mean. Nothing imports this file.
+what these six statements mean. Nothing imports this file.
 
 This is the trusted statement surface. The comparator (see comparator.json)
 checks that `Solution.lean` proves theorems whose TYPES are identical to these,
