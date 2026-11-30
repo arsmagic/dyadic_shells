@@ -2,6 +2,14 @@
 
 **Mathematical author:** Arsen A. Khachatryan (SibarS Labs; ORCID 0009-0006-7629-3833).
 
+**Current state.** All results of the paper [Version 11.11.04](https://doi.org/10.5281/zenodo.24576427) (27 Nov 2026), and
+Propositions 3.1, 4.1, 4.2 of v11.0.3, are Lean-proved. Verified commit named in the paper:
+[`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4), Lean v4.33.1,
+Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`; `main` has no Lean changes since that commit. Per-statement
+table: [THEOREM_REGISTRY.md](./THEOREM_REGISTRY.md). The Target 1–3 sections below keep their original CI
+baselines (Lean 4.24.0, run numbers); the project was later moved to the v4.33.1 pin and the same files are rebuilt and
+axiom-audited by every CI run. An external human referee review has not been performed.
+
 ## Target 1: Soundness and factor recovery
 
 **Mathematical status: Lean-proved.** The full soundness/recovery claims of
@@ -128,7 +136,7 @@ arithmetic/Hensel: no equidistribution or probabilistic hypothesis.
 ## Target 4: Exact two-adic pass counts (milestones A, B and C)
 
 **Mathematical status: milestones A, B and C all Lean-proved.**
-Published manuscript v11.7.23: exact `C_m(N) = #{A mod 2^m : A²-N square}`
+Published in v11.7.23 and carried into v11.11.04: exact `C_m(N) = #{A mod 2^m : A²-N square}`
 for every odd `N` and `m`, the sharp uniform bound `π_m(N) > 1/24`, and
 `|L_{N,2^e,k}| = C_e(kN)/2` for Hittmeir's hyperbolic sieve sets. Milestone A
 (the `N mod 8` reduction) and milestone B (the closed forms for every odd class
@@ -161,11 +169,24 @@ form); restated on the statement surface as `Target4MilestoneC` and accepted by
 the second-kernel comparator (nanoda). Axioms only `propext`, `Classical.choice`,
 `Quot.sound`, no `sorryAx`.
 
-## Remaining research targets
+## Target 5: remaining results of v11.11.04
 
-- [ ] Author approval for any **new DOI or external manuscript**.
+All kernel-built and covered by `DyadicShells/AxiomAudit.lean` (axioms only `propext`, `Classical.choice`,
+`Quot.sound`; CI fails on `sorryAx`/`ofReduceBool`); not in the comparator set.
 
-**Targets 1, 2 and 3 are all Lean-proved.** Experimental performance,
+- [x] Lemma 6 (squares modulo `2^n`): `SquareCount.lean`, `sqCard_closed`.
+- [x] Corollary 2 (bound, limits `1/4, 1/8, 1/24`, sharpness): `DensityLimits.lean`, `ClosedForms.lean`.
+- [x] Proposition 12 (prime dividing the multiplier once): `MultiplierPrime.lean`, `passCard_multiplier_prime`.
+- [x] Propositions 13–15 (gates; no finite gate for `N ≡ 1 mod 8`): `SparseBias.lean`.
+- [x] Proposition 16, Corollary 17 (sparse-offset families): `SparseFamily.lean`, `SparseBiasAsymp.lean`.
+- Convention: the identification of an offset `z < 2^b` with its set of bit positions is a definition, not a formalised step.
+
+## Remaining items
+
+- None in Lean. No separate DOI is assigned to the formalization files; they are cited via the paper.
+- [ ] Independent human review of source-to-code fidelity (recommended, not performed).
+
+**All targets are Lean-proved.** Experimental performance,
 FP-MITM complexity, and novelty are outside the scope of these formal
 proofs; an external human referee review is still recommended.
 

@@ -1,5 +1,10 @@
 # Mapping published statements to Lean obligations
 
+Sections 1–3 map Propositions 3.1, 4.1, 4.2 of v11.0.3 (CI baselines recorded at the original Lean 4.24.0 pin; the
+project now builds at Lean v4.33.1). Section 4 maps the results of
+[v11.11.04](https://doi.org/10.5281/zenodo.24576427). For a one-row-per-statement table with exact hypotheses see
+[THEOREM_REGISTRY.md](./THEOREM_REGISTRY.md).
+
 ## 1. Soundness and factor recovery
 
 **Published:** v11.0.3, Proposition 3.1; v11.5.17 weighted-center identity.
@@ -122,6 +127,23 @@ For odd N ≥3 and `v=v₂((N−1)/2)`, for every `m`,
 `sorryAx`/`ofReduceBool`), and `sorry`/`admit` rejection all succeeded.
 The congruence-class lifting (not mere non-emptiness) gives the uniform
 positive density. Machine verification, not an external human peer review.
+
+## 4. Results of v11.11.04 (exact two-adic counts and local structure)
+
+| Paper | Lean module | Main declarations |
+|---|---|---|
+| Lemma 5, 7 | `SquareCount.lean`, `ClosedForms.lean` | `isSqMod_odd_iff`, `isSqMod_four_mul_iff`, `isSquare_two_pow_mul(_rev)`, `sq_of_one_mod` |
+| Lemma 6 | `SquareCount.lean` | `sqCard_closed`, `sqCard_add_two`, `sqCard_eq_card_zmod` |
+| Lemma 8, Prop. 9 | `DyadicShells/TwoAdicExact.lean` | `passCard_unit_sq_mul`, `passCard_eq_of_modEq_eight` (comparator: milestone A) |
+| Theorem 1 | `ClosedForms.lean` | `passCard_three_mod_four`, `passCard_five_mod_eight`, `passCard_one_mod_eight_even/odd` (comparator: milestone B) |
+| Corollary 2 | `ClosedForms.lean`, `DensityLimits.lean` | `passCard_density`, `passDensity_gt`, `tendsto_passDensity_*`, `passDensity_sharp` |
+| Theorem 3 | `HyperbolicSieve.lean` | `two_mul_card_hyperbolicSieve`, `card_hyperbolicSieve_eq_half` (comparator: milestone C) |
+| Prop. 12 | `MultiplierPrime.lean` | `passCard_multiplier_prime` |
+| Prop. 13–15 | `SparseBias.lean` | `gate_three/seven/five_mod_eight`, `no_finite_gate_one_mod_eight` |
+| Prop. 16, Cor. 17 | `SparseFamily.lean`, `SparseBiasAsymp.lean` | `sparse_pass_limit`, `cor17_*` |
+
+Remark 4 (the exponent `e mod 2` versus `(e+1) mod 2` in arXiv:2205.10074v1) and the finite-range tests of §8 are not
+formalised.
 
 ## Scope exclusions
 

@@ -1,5 +1,5 @@
 /-
-Dyadic Shells — statement-only file (DRAFT, must be compiled with `lake build`).
+Dyadic Shells — statement-only file (six claims; built in CI and checked by the second-kernel comparator).
 
 Mirrors the pattern of anthropics/formal-math `eth/MainResults.lean`:
 this file has DEFINITIONS ONLY — no `theorem`, no proof. It imports Mathlib

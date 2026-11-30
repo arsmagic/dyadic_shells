@@ -1,18 +1,14 @@
 /-
-Dyadic Shells — Solution file (DRAFT). Proves the four theorems of `Challenge.lean`
-— i.e. the four propositions of `MainResults.lean` — from the existing proof
+Dyadic Shells — Solution file. Proves the six theorems of `Challenge.lean`
+— i.e. the six propositions of `MainResults.lean` — from the existing proof
 development. The comparator checks that the theorem TYPES here are identical to
 those in `Challenge.lean`.
 
-IMPORTANT (the one real engineering task). Each proof applies an already-proved
-theorem from the proof files. For `prop31` / `prop42` / `target4MilestoneA` the
-inlined statement predicates are written to be definitionally equal to their
-proof-side counterparts, so the direct term should type-check. For `prop41` the
-inlined `PassingCenters` must match `DyadicShells.passingCenters` up to the
-`Classical` decidability instance; if the direct term is rejected, close it with
-`by simpa [DyadicShellsStatements.PassingCenters, DyadicShells.passingCenters]
-using DyadicShells.qr_exact_pass_count h2 N hN` (and similarly for the others).
-The exact glue is only knowable under `lake build`.
+Each proof applies an already-proved theorem from the proof files. The inlined
+statement predicates of `MainResults.lean` are copies of the proof-side
+definitions (for example `PassingCenters` matches `DyadicShells.passingCenters`
+up to the `Classical` decidability instance); the glue below is compiled in CI
+and the types are compared with `Challenge.lean` by the comparator.
 -/
 import MainResults
 import DyadicShells.Soundness

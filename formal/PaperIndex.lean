@@ -1,5 +1,5 @@
 /-
-Dyadic Shells — PaperIndex (DRAFT). A TYPE-CHECKED map from each numbered
+Dyadic Shells — PaperIndex. A TYPE-CHECKED map from each numbered
 published statement to its Lean counterpart. Because every entry is an `alias`
 to a real declaration, a rename or deletion in the proof files breaks the build:
 the map cannot silently rot, unlike a prose table in Markdown.
@@ -94,7 +94,7 @@ alias target4b_density := DyadicShells.ClosedForms.passCard_density
 /-- The statement-file form of Target 4, milestone B. -/
 alias target4b_statement := DyadicShellsStatements.Target4MilestoneB
 
-/-! ## Target 4 (manuscript v11.7.23) — the hyperbolic sieve mod 2^e, milestone C -/
+/-! ## Target 4 (manuscripts v11.7.23 / v11.11.04) — the hyperbolic sieve mod 2^e, milestone C -/
 
 /-- Milestone C (Theorem 3, doubled form): `2·|L_{N,2^e,k}| = C_e(k·N)`. -/
 alias target4c_theorem3 := DyadicShells.HyperbolicSieve.two_mul_card_hyperbolicSieve

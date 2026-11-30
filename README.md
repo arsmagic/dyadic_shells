@@ -15,7 +15,7 @@ Zenodo record and lists all archived files, and — where available — commits 
 ## Versions
 
 The concept DOI **[10.5281/zenodo.20306132](https://doi.org/10.5281/zenodo.20306132)** always resolves to the newest
-version. The ten releases of the cycle:
+version. The eleven releases of the cycle:
 
 | Version | Date | Record (version DOI) | Folder | Topic |
 |---|---|---|---|---|
@@ -28,9 +28,10 @@ version. The ten releases of the cycle:
 | **10.5.1** | 2026-08-22 | [10.5281/zenodo.22055615](https://doi.org/10.5281/zenodo.22055615) | [versions/v10.5.1](./versions/v10.5.1) | Center-compressible semiprimes; benchmarks |
 | **11.0.3** | 2026-10-04 | [10.5281/zenodo.23135512](https://doi.org/10.5281/zenodo.23135512) | [versions/v11.0.3](./versions/v11.0.3) | Anchored sparse-offset screening; exact sieve null model |
 | **11.5.17** | 2026-10-17 | [10.5281/zenodo.23432486](https://doi.org/10.5281/zenodo.23432486) | [versions/v11.5.17](./versions/v11.5.17) | FP-MITM beyond the lattice; cost-model auditor |
-| **11.7.23** | 2026-11-08 | [10.5281/zenodo.24051028](https://doi.org/10.5281/zenodo.24051028) | [versions/v11.7.23](./versions/v11.7.23) | **Latest** — exact two-adic counts; hyperbolic sieve modulo 2^e |
+| **11.7.23** | 2026-11-08 | [10.5281/zenodo.24051028](https://doi.org/10.5281/zenodo.24051028) | [versions/v11.7.23](./versions/v11.7.23) | Exact two-adic counts; hyperbolic sieve modulo 2^e |
+| **11.11.04** | 2026-11-27 | [10.5281/zenodo.24576427](https://doi.org/10.5281/zenodo.24576427) | [versions/v11.11.04](./versions/v11.11.04) | **Latest** — consolidated paper: exact counts, local two-adic structure, sparse-family limits; every result machine-checked in Lean 4 |
 
-All ten records are cross-linked on Zenodo (`continues` / `isContinuedBy`) so a reader can walk the series in either
+All eleven records are cross-linked on Zenodo (`continues` / `isContinuedBy`) so a reader can walk the series in either
 direction from any entry point.
 
 ## Repository layout
@@ -39,31 +40,42 @@ direction from any entry point.
 README.md                 this index
 CITATION.cff              cite the series (concept DOI = always latest)
 versions/
-  v04.0/ … v11.7.23/       one folder per release
+  v04.0/ … v11.11.04/      one folder per release
     README.md             version metadata, DOI, and links to every file on Zenodo
     src/                  accompanying source code (where committed)
 Test logs/                heavy v11-era diagnostic test logs (reference)
+formal/                   Lean 4 / Mathlib formalisation (see below)
 ```
 
 ## Code availability
 
 The source code and data for each version are permanently archived on its Zenodo record and linked from that
 version's `README.md`. Code committed directly in this repository: **v4.0, v5.10.18, v9.2.2, v10.5.1, v11.0.3, v11.5.17, v11.7.23**
-(under their `src/` folders). **v6.5.7** and **v8.5.5** are theory papers with no accompanying code; **v7.1.5**'s
+(under their `src/` folders); the Lean development of **v11.11.04** lives in [`formal/`](./formal). **v6.5.7** and **v8.5.5** are theory papers with no accompanying code; **v7.1.5**'s
 code is linked on its Zenodo record. Every version's files remain archived and linked on its Zenodo record.
 
 ## Lean 4 formal verification
 
-The [`formal/`](./formal) project contains the machine-checked
-**Target 1: Soundness and Factor Recovery** corresponding to
-v11.0.3, Proposition 3.1, with an internal check against the published
-PDF (p. 3). It covers the planted-factor recovery and both-sign
-proper-divisor converse. CI builds with pinned Lean 4 / Mathlib and
-audits proof axioms. Independent human peer review remains recommended.
-**Targets 2 (QR sieve count) and 3 (two-adic saturation) are not yet
-fully formalized.**
+The [`formal/`](./formal) project machine-checks the results of the latest paper,
+**Version 11.11.04** ([10.5281/zenodo.24576427](https://doi.org/10.5281/zenodo.24576427)),
+and the three propositions of v11.0.3 on which the series builds (Propositions 3.1, 4.1, 4.2).
+Every theorem, proposition, lemma and corollary of v11.11.04 is covered; the paper pins the verified source
+to commit [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4)
+(Lean 4.33.1, Mathlib `0df444a…`). Later commits on `main` change documentation and comments only.
 
+- **Second-kernel check (nanoda).** Propositions 3.1, 4.1, 4.2 of v11.0.3, the `N mod 8` reduction, the closed
+  forms of Theorem 1 and the hyperbolic-sieve identity (Theorem 3) are re-checked by the comparator.
+- **Kernel build and axiom audit.** The remaining results (squares modulo `2^n`, the 1/24 limits, the multiplier-prime
+  count, low-bit gates, no-finite-gate, sparse-family limits) are compiled by the pinned Lean kernel; the CI axiom audit
+  admits only `propext`, `Classical.choice`, `Quot.sound`.
+- Finite-range tests (paper §8) are computations, not proofs, and are not part of the formalisation.
+
+An independent human review of the statements has not been performed; Lean checks the proofs, not that a statement
+says what the paper says.
+
+- [Registry of formally proved statements](./formal/THEOREM_REGISTRY.md) — paper number, exact Lean statement and hypotheses, verification level
 - [Lean status and exact scope](./formal/VERIFICATION_STATUS.md)
+- [Mapping of published statements to Lean](./formal/THEOREM_MAPPING.md)
 - [Lean verification workflow](https://github.com/arsmagic/dyadic_shells/actions/workflows/lean-formal.yml)
 
 ## How to cite the series
