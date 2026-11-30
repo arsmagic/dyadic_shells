@@ -1,4 +1,9 @@
-# Adopting the `anthropics/formal-math/eth` formalization pattern in `dyadic_shells`
+# ARCHIVE — Adopting the `anthropics/formal-math/eth` formalization pattern in `dyadic_shells`
+
+> **Archived planning document (renamed from `ADOPTION.md`).** It records the design rationale and the plan written at the
+> original pin (Lean/Mathlib v4.24.0, four claims). Everything below is **historical**: the tables mark items as
+> `MISSING`/`PARTIAL` that have since been implemented. For the current state read [README.md](./README.md),
+> [THEOREM_REGISTRY.md](./THEOREM_REGISTRY.md) and [VERIFICATION_STATUS.md](./VERIFICATION_STATUS.md).
 
 Goal: close the one open item in `VERIFICATION_STATUS.md` — *"external, independent
 human mathematical peer review"* — **procedurally**, by shrinking and hardening the
