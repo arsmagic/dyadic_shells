@@ -5,7 +5,7 @@
 **Current state.** All results of the paper [Version 11.11.04](https://doi.org/10.5281/zenodo.24576427) (27 Nov 2026), and
 Propositions 3.1, 4.1, 4.2 of v11.0.3, are Lean-proved. Verified commit named in the paper:
 [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4), Lean v4.33.1,
-Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`; `main` has no Lean changes since that commit. Per-statement
+Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`; since that commit, `main` has changed only documentation and comments/docstrings in `.lean` files (5 commits; `Challenge`, `HyperbolicSieve`, `MainResults`, `PaperIndex`, `Solution`). Independent rebuild on 2026-12-18 at `a70454b` (fresh clone, `lake exe cache get && lake build`, 8736 jobs): build completed successfully; 94 `depends on axioms` lines, only `propext` / `Classical.choice` / `Quot.sound` subsets; in-repo audit reports 32 declarations, all axioms permitted; no `sorryAx`, `ofReduceBool` or `sorry` warnings. This shows what Lean accepts, not that the statements match the paper (see the Caveat in `THEOREM_REGISTRY.md`). Per-statement
 table: [THEOREM_REGISTRY.md](./THEOREM_REGISTRY.md). The Target 1–3 sections below keep their original CI
 baselines (Lean 4.24.0, run numbers); the project was later moved to the v4.33.1 pin and the same files are rebuilt and
 axiom-audited by every CI run. An external human referee review has not been performed.
