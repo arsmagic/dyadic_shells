@@ -16,6 +16,7 @@ import SparseFamily
 import SquareCount
 import DensityLimits
 import MultiplierPrime
+import FidelityGaps
 
 /-!
 # Axiom audit (Target 1)
@@ -135,7 +136,21 @@ run_cmd do
     `DyadicShells.MultiplierPrime.exists_sq_sub_dvd_succ,
     `DyadicShells.MultiplierPrime.exists_sq_sub_dvd,
     `DyadicShells.MultiplierPrime.isSquare_zmod_pow_of_mod_p,
-    `DyadicShells.MultiplierPrime.passCard_multiplier_prime
+    `DyadicShells.MultiplierPrime.passCard_multiplier_prime,
+    -- Statement-fidelity gaps closed after the corrigendum (Version 11.11.05):
+    `DyadicShells.FidelityGaps.passCard_one_mod_eight_eq_four_sqCard,
+    `DyadicShells.FidelityGaps.passInt_natCast,
+    `DyadicShells.FidelityGaps.passInt_three_iff,
+    `DyadicShells.FidelityGaps.passInt_seven_iff,
+    `DyadicShells.FidelityGaps.passInt_five_iff,
+    `DyadicShells.FidelityGaps.gate_five_two_classes,
+    `DyadicShells.FidelityGaps.sparse_pass_limit_int,
+    `DyadicShells.FidelityGaps.cor17_three_int,
+    `DyadicShells.FidelityGaps.cor17_seven_int,
+    `DyadicShells.FidelityGaps.cor17_five_int,
+    `DyadicShells.FidelityGaps.cor17_seven_int_neg_example,
+    `DyadicShells.FidelityGaps.passCardRing_unit_sq_mul,
+    `DyadicShells.FidelityGaps.passCard_eq_passCardRing
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do

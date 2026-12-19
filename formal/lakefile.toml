@@ -1,6 +1,6 @@
 name = "DyadicShells"
 version = "0.1.0"
-defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime"]
+defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime", "FidelityGaps"]
 
 [[lean_lib]]
 name = "DyadicShells"
@@ -52,6 +52,12 @@ name = "DensityLimits"
 # Proposition 12 of the paper: an odd prime dividing the multiplier exactly once.
 [[lean_lib]]
 name = "MultiplierPrime"
+
+# Statement-fidelity gaps listed in the corrigendum (Version 11.11.05), closed:
+# C_m(N) = 4 s(m-4); the two classes +-s mod 16; integer anchors in Prop 16 /
+# Cor 17; Lemma 8 for an arbitrary finite commutative ring.
+[[lean_lib]]
+name = "FidelityGaps"
 
 [[require]]
 name = "mathlib"
