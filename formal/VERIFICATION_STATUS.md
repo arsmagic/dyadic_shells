@@ -2,6 +2,8 @@
 
 **Mathematical author:** Arsen A. Khachatryan (SibarS Labs; ORCID 0009-0006-7629-3833).
 
+**Scope note (19 Dec 2026).** The corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824) restates what the verification covers and lists differences between the Lean statements and the paper text; where it differs from the wording of v11.11.04 (abstract, Section 9) or of this file, the corrigendum prevails.
+
 **Current state.** All results of the paper [Version 11.11.04](https://doi.org/10.5281/zenodo.24576427) (27 Nov 2026), and
 Propositions 3.1, 4.1, 4.2 of v11.0.3, are Lean-proved. Verified commit named in the paper:
 [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4), Lean v4.33.1,

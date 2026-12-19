@@ -2,7 +2,7 @@
 
 **Research author:** Arsen A. Khachatryan (SibarS Labs; ORCID 0009-0006-7629-3833).
 
-**Status:** every mathematical statement of the paper
+**Status:** the scope of the verification is restated in the corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824); every mathematical statement of the paper
 [Version 11.11.04](https://doi.org/10.5281/zenodo.24576427) is Lean-proved, together with
 Propositions 3.1, 4.1 and 4.2 of [v11.0.3](https://doi.org/10.5281/zenodo.23135512). The paper pins the verified
 source to commit [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4)
