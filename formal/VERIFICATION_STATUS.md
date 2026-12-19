@@ -173,6 +173,17 @@ form); restated on the statement surface as `Target4MilestoneC` and accepted by
 the second-kernel comparator (nanoda). Axioms only `propext`, `Classical.choice`,
 `Quot.sound`, no `sorryAx`.
 
+**Statement-fidelity gaps closed after the corrigendum (2026-12-19).** The corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824) lists eight differences between the Lean statements and the paper text (its item C2). Four of them have since been closed in [`FidelityGaps.lean`](./FidelityGaps.lean), whose 13 declarations are part of the CI axiom audit (now 45 declarations):
+
+| C2 item | Closed by |
+| --- | --- |
+| 2. `C_m(N) = 4 s(m-4)` for `N ≡ 1 (mod 8)` is not a Lean statement | `passCard_one_mod_eight_eq_four_sqCard` (`m ≥ 4`; an arithmetic identity between the two closed forms and Stangl's count, not a bijective proof) |
+| 3. the two classes `±s (mod 16)` of Proposition 14 are not formalised | `gate_five_two_classes` (odd `s` with `s² ≡ N+4 (mod 32)`, the two classes distinct, and passing at level `k ≥ 5` equivalent to `A ≡ ±s (mod 16)`) |
+| 5. Proposition 16 and Corollary 17 are proved for natural-number centres; negative centres are not covered | `sparse_pass_limit_int`, `cor17_three_int`, `cor17_seven_int`, `cor17_five_int` for `A₀ : ℤ`. The rest of that item stands: the predicate is still periodic modulo `2^r` at a fixed sieve level, and the identification of an offset with its set of bit positions is still the model, not a formalised binary expansion |
+| 6. Lemma 8 is formalised for `ℤ/nℤ`, not for an arbitrary finite commutative ring | `passCardRing_unit_sq_mul`, with `passCard_eq_passCardRing` tying it to the `ZMod n` count |
+
+Items 1, 4, 7 and 8 of C2 stand. Statement fidelity is still compared with the paper by the author alone; no independent human review has been performed.
+
 ## Target 5: remaining results of v11.11.04
 
 All kernel-built; axioms printed by `DyadicShells/AxiomAudit.lean` for part of them and by `AxiomAuditExtra.lean` (run by the author, not in CI) for 22 further declarations (axioms only `propext`, `Classical.choice`,

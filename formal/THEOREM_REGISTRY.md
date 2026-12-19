@@ -5,6 +5,7 @@ paper is covered, under which hypotheses, in which file.
 
 - **Paper:** A. A. Khachatryan, *Dyadic Shells, Version 11.11.04*, [10.5281/zenodo.24576427](https://doi.org/10.5281/zenodo.24576427)
   (27 Nov 2026); Props 3.1, 4.1, 4.2 are from [v11.0.3](https://doi.org/10.5281/zenodo.23135512).
+- **Fidelity gaps:** four of the eight differences listed in the corrigendum's item C2 are closed in [`FidelityGaps.lean`](./FidelityGaps.lean); see [`VERIFICATION_STATUS.md`](./VERIFICATION_STATUS.md).
 - **Corrigendum:** the scope of the verification and the differences between Lean statements and paper text are restated in [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824).
 - **Verified commit:** [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4) — Lean v4.33.1, Mathlib
   `0df444a360eaa60ab8c11dca51a86af692955474`. File links below point at that commit.

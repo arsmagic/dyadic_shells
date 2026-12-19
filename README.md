@@ -60,7 +60,7 @@ code is linked on its Zenodo record. Every version's files remain archived and l
 The [`formal/`](./formal) project machine-checks the results of the latest paper,
 **Version 11.11.04** ([10.5281/zenodo.24576427](https://doi.org/10.5281/zenodo.24576427)),
 and the three propositions of v11.0.3 on which the series builds (Propositions 3.1, 4.1, 4.2).
-All results of v11.11.04 are Lean-proved; the scope of the verification (second-kernel comparator for part, kernel build plus axiom audit for the rest, differences between Lean statements and paper text) is stated in the corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824), which supersedes the wording of the 11.11.04 abstract and Section 9. The paper pins the verified source
+All results of v11.11.04 are Lean-proved; four of the statement-fidelity gaps listed in the corrigendum were closed afterwards in `formal/FidelityGaps.lean`; the scope of the verification (second-kernel comparator for part, kernel build plus axiom audit for the rest, differences between Lean statements and paper text) is stated in the corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824), which supersedes the wording of the 11.11.04 abstract and Section 9. The paper pins the verified source
 to commit [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4)
 (Lean 4.33.1, Mathlib `0df444a…`). Later commits on `main` change documentation and comments only.
 
