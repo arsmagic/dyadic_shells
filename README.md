@@ -29,9 +29,10 @@ version. The eleven releases of the cycle:
 | **11.0.3** | 2026-10-04 | [10.5281/zenodo.23135512](https://doi.org/10.5281/zenodo.23135512) | [versions/v11.0.3](./versions/v11.0.3) | Anchored sparse-offset screening; exact sieve null model |
 | **11.5.17** | 2026-10-17 | [10.5281/zenodo.23432486](https://doi.org/10.5281/zenodo.23432486) | [versions/v11.5.17](./versions/v11.5.17) | FP-MITM beyond the lattice; cost-model auditor |
 | **11.7.23** | 2026-11-08 | [10.5281/zenodo.24051028](https://doi.org/10.5281/zenodo.24051028) | [versions/v11.7.23](./versions/v11.7.23) | Exact two-adic counts; hyperbolic sieve modulo 2^e |
-| **11.11.04** | 2026-11-27 | [10.5281/zenodo.24576427](https://doi.org/10.5281/zenodo.24576427) | [versions/v11.11.04](./versions/v11.11.04) | **Latest** — consolidated paper: exact counts, local two-adic structure, sparse-family limits; every result machine-checked in Lean 4 |
+| **11.11.04** | 2026-11-27 | [10.5281/zenodo.24576427](https://doi.org/10.5281/zenodo.24576427) | [versions/v11.11.04](./versions/v11.11.04) | Consolidated paper: exact counts, local two-adic structure, sparse-family limits; Lean 4 formalisation (scope as restated in 11.11.05) |
+| **11.11.05** | 2026-12-19 | [10.5281/zenodo.25410824](https://doi.org/10.5281/zenodo.25410824) | [versions/v11.11.05](./versions/v11.11.05) | **Latest** — corrigendum and scope statement for 11.5.17, 11.7.23, 11.11.04: restates the extent of the Lean verification; no theorem or proof changed |
 
-All eleven records are cross-linked on Zenodo (`continues` / `isContinuedBy`) so a reader can walk the series in either
+All twelve records are cross-linked on Zenodo (`continues` / `isContinuedBy`) so a reader can walk the series in either
 direction from any entry point.
 
 ## Repository layout
@@ -59,7 +60,7 @@ code is linked on its Zenodo record. Every version's files remain archived and l
 The [`formal/`](./formal) project machine-checks the results of the latest paper,
 **Version 11.11.04** ([10.5281/zenodo.24576427](https://doi.org/10.5281/zenodo.24576427)),
 and the three propositions of v11.0.3 on which the series builds (Propositions 3.1, 4.1, 4.2).
-Every theorem, proposition, lemma and corollary of v11.11.04 is covered; the paper pins the verified source
+All results of v11.11.04 are Lean-proved; the scope of the verification (second-kernel comparator for part, kernel build plus axiom audit for the rest, differences between Lean statements and paper text) is stated in the corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824), which supersedes the wording of the 11.11.04 abstract and Section 9. The paper pins the verified source
 to commit [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4)
 (Lean 4.33.1, Mathlib `0df444a…`). Later commits on `main` change documentation and comments only.
 
