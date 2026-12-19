@@ -10,6 +10,8 @@ table: [THEOREM_REGISTRY.md](./THEOREM_REGISTRY.md). The Target 1–3 sections b
 baselines (Lean 4.24.0, run numbers); the project was later moved to the v4.33.1 pin and the same files are rebuilt and
 axiom-audited by every CI run. An external human referee review has not been performed.
 
+**Additional axiom audit (2026-12-19).** The registry rows for 22 declarations (Lemma 5 helpers, Lemma 6, Theorem 1 base cases and `passCard_three_mod_four`/`passCard_five_mod_eight`, Corollary 2, Theorem 3 hyperbolic sieve, Proposition 12, and `card_sparseSets`/`card_bad_le` of Proposition 16) were not printed by `DyadicShells/AxiomAudit.lean`. They are covered by [`AxiomAuditExtra.lean`](./AxiomAuditExtra.lean), run from `formal/` as `lake env lean AxiomAuditExtra.lean 2>&1 | tee axiom-audit-extra.txt` by the author on a clean macOS build of a fresh clone at `a70454b`; the unedited output is [`axiom-audit-extra.txt`](./axiom-audit-extra.txt): all 22 depend only on `propext`, `Classical.choice`, `Quot.sound`. This file is not run in CI. It addresses axioms only, not whether a Lean statement matches the paper's statement.
+
 ## Target 1: Soundness and factor recovery
 
 **Mathematical status: Lean-proved.** The full soundness/recovery claims of
@@ -171,7 +173,7 @@ the second-kernel comparator (nanoda). Axioms only `propext`, `Classical.choice`
 
 ## Target 5: remaining results of v11.11.04
 
-All kernel-built and covered by `DyadicShells/AxiomAudit.lean` (axioms only `propext`, `Classical.choice`,
+All kernel-built; axioms printed by `DyadicShells/AxiomAudit.lean` for part of them and by `AxiomAuditExtra.lean` (run by the author, not in CI) for 22 further declarations (axioms only `propext`, `Classical.choice`,
 `Quot.sound`; CI fails on `sorryAx`/`ofReduceBool`); not in the comparator set.
 
 - [x] Lemma 6 (squares modulo `2^n`): `SquareCount.lean`, `sqCard_closed`.

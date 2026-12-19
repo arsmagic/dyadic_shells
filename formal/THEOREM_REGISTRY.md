@@ -11,6 +11,7 @@ paper is covered, under which hypotheses, in which file.
   proof in [`Solution.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/Solution.lean) has an identical type and replays it in nanoda (set in [`comparator.json`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/comparator.json)).
   **K** = kernel build + axiom audit (no second kernel): compiled by the pinned Lean kernel, axioms printed by [`DyadicShells/AxiomAudit.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DyadicShells/AxiomAudit.lean) in CI
   (only `propext`, `Classical.choice`, `Quot.sound`; `sorryAx` / `ofReduceBool` fail the build).
+- **Axiom coverage.** `AxiomAudit.lean` does not print every declaration listed below; 22 further declarations are covered by [`AxiomAuditExtra.lean`](./AxiomAuditExtra.lean) (output in [`axiom-audit-extra.txt`](./axiom-audit-extra.txt), run by the author, not in CI). All printed sets are `propext`, `Classical.choice`, `Quot.sound`.
 - **Caveat.** Lean checks proofs, not that a Lean statement says what the paper says. Statements below are copied from the
   sources; where the Lean form is not literally the paper's, the *Remark* column says so. No independent human review of
   statement fidelity has been performed.

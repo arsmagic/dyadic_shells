@@ -26,7 +26,7 @@ comments only. An external human referee review has **not** been performed.
    (closed forms; paper Theorem 1) and `target4MilestoneC` (hyperbolic sieve; paper Theorem 3).
 2. **Kernel build and axiom audit.** All other results are compiled by the pinned Lean kernel and covered by
    `DyadicShells/AxiomAudit.lean` in CI, which prints the axioms of every listed declaration and fails on
-   `sorryAx` or `ofReduceBool`. They are not part of the comparator set.
+   `sorryAx` or `ofReduceBool`. They are not part of the comparator set. 22 declarations not printed there are covered by `AxiomAuditExtra.lean` (output `axiom-audit-extra.txt`, run by the author, not in CI).
 
 Lean checks the proofs, not that a statement says what the paper says. For the comparator set the trusted
 surface is the single short file `MainResults.lean`; for the rest, see the registry.
