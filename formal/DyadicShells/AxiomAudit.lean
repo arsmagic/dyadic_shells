@@ -17,6 +17,7 @@ import SquareCount
 import DensityLimits
 import MultiplierPrime
 import FidelityGaps
+import TwoAdicCoordinate
 
 /-!
 # Axiom audit (Target 1)
@@ -150,7 +151,16 @@ run_cmd do
     `DyadicShells.FidelityGaps.cor17_five_int,
     `DyadicShells.FidelityGaps.cor17_seven_int_neg_example,
     `DyadicShells.FidelityGaps.passCardRing_unit_sq_mul,
-    `DyadicShells.FidelityGaps.passCard_eq_passCardRing
+    `DyadicShells.FidelityGaps.passCard_eq_passCardRing,
+    -- IV-B Propositions 2 and 3, finite level (two-adic coordinate):
+    `DyadicShells.TwoAdicCoordinate.pow_two_k_pow,
+    `DyadicShells.TwoAdicCoordinate.odd_not_two_dvd,
+    `DyadicShells.TwoAdicCoordinate.dvd_term,
+    `DyadicShells.TwoAdicCoordinate.dvd_tail_term,
+    `DyadicShells.TwoAdicCoordinate.coordSum_congr_inv,
+    `DyadicShells.TwoAdicCoordinate.two_pow_dvd_sub,
+    `DyadicShells.TwoAdicCoordinate.coordSum_sub_eq,
+    `DyadicShells.TwoAdicCoordinate.not_two_pow_succ_dvd_sub
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do

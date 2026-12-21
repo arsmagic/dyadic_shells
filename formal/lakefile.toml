@@ -1,6 +1,6 @@
 name = "DyadicShells"
 version = "0.1.0"
-defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime", "FidelityGaps"]
+defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime", "FidelityGaps", "TwoAdicCoordinate"]
 
 [[lean_lib]]
 name = "DyadicShells"
@@ -58,6 +58,12 @@ name = "MultiplierPrime"
 # Cor 17; Lemma 8 for an arbitrary finite commutative ring.
 [[lean_lib]]
 name = "FidelityGaps"
+
+# IV-B Propositions 2 and 3 at finite level: the truncated two-adic coordinate
+# series, its congruence to u⁻¹ mod 2^(2k) and the exact valuation 2k of the
+# deviation. No PadicInt and no 2-adic logarithm (Mathlib has none).
+[[lean_lib]]
+name = "TwoAdicCoordinate"
 
 [[require]]
 name = "mathlib"
