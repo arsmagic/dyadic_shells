@@ -160,7 +160,13 @@ run_cmd do
     `DyadicShells.TwoAdicCoordinate.coordSum_congr_inv,
     `DyadicShells.TwoAdicCoordinate.two_pow_dvd_sub,
     `DyadicShells.TwoAdicCoordinate.coordSum_sub_eq,
-    `DyadicShells.TwoAdicCoordinate.not_two_pow_succ_dvd_sub
+    `DyadicShells.TwoAdicCoordinate.not_two_pow_succ_dvd_sub,
+    -- IV-B Proposition 2 at finite level, and the statements tied to a genuine
+    -- inverse (added after adversarial review found the free-variable gap):
+    `DyadicShells.TwoAdicCoordinate.valuation_of_truncation_step,
+    `DyadicShells.TwoAdicCoordinate.mul_coordSum_congr_one,
+    `DyadicShells.TwoAdicCoordinate.coprime_two_pow_of_odd,
+    `DyadicShells.TwoAdicCoordinate.not_two_pow_succ_dvd_mul_coordSum_sub_one
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do
