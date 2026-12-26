@@ -17,6 +17,8 @@ import DyadicShells.TwoAdicSaturation
 import DyadicShells.TwoAdicExact
 import ClosedForms
 import HyperbolicSieve
+import ShellRange
+import ShellCounts
 
 theorem DyadicShellsStatements.prop31 : DyadicShellsStatements.Prop31 :=
   fun p q a b A t hp hq ha hb hab hbb hA ht =>
@@ -47,3 +49,22 @@ theorem DyadicShellsStatements.target4MilestoneC :
     DyadicShellsStatements.Target4MilestoneC :=
   fun N k e _ hN hk he =>
     DyadicShells.HyperbolicSieve.two_mul_card_hyperbolicSieve N k hN hk e he
+
+theorem DyadicShellsStatements.shellCutoff : DyadicShellsStatements.ShellCutoff :=
+  fun _ _ _ hu huH hp => DyadicShells.ShellRange.sq_not_dvd_forms hu huH hp
+
+theorem DyadicShellsStatements.shellDefectVanishes :
+    DyadicShellsStatements.ShellDefectVanishes :=
+  fun _ _ _ hu huH hp => DyadicShells.ShellRange.Z_eq_zero_of_two_mul_le_sq hu huH hp
+
+theorem DyadicShellsStatements.shellExclusivity :
+    DyadicShellsStatements.ShellExclusivity :=
+  fun _ _ _ hp hodd huH => DyadicShells.ShellRange.at_most_one_form_dvd hp hodd huH
+
+theorem DyadicShellsStatements.shellCountReflection :
+    DyadicShellsStatements.ShellCountReflection :=
+  fun _ _ hH => DyadicShells.ShellCounts.Cuu_eq_CLL hH
+
+theorem DyadicShellsStatements.shellCountSplit :
+    DyadicShellsStatements.ShellCountSplit :=
+  fun _ _ hH => DyadicShells.ShellCounts.Cuu_add_CRR hH

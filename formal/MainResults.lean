@@ -121,4 +121,61 @@ def Target4MilestoneC : Prop :=
     2 * (HyperbolicSieveSet ((N : ℤ) : ZMod (2 ^ e)) ((k : ℤ) : ZMod (2 ^ e))).card
       = PassCard (((k * N : ℤ)) : ZMod (2 ^ e))
 
+/-! ### Target A: the dyadic shell `(u, H-u, H+u)` -/
+
+/-- Copy of `DyadicShells.ShellRange.defect`: the local defect `(v_p(m) - 1)⁺`.
+Subtraction in `ℕ` is truncated, so this IS the positive part, with no side
+condition — in `ℤ` the definition would be wrong. -/
+def Defect (p m : ℕ) : ℕ := padicValNat p m - 1
+
+/-- Copy of `DyadicShells.ShellRange.Z`: the shell's local defect at `p`, summed
+over the three forms `u`, `H - u`, `H + u` in that order. -/
+def ShellZ (p H u : ℕ) : ℕ := Defect p u + Defect p (H - u) + Defect p (H + u)
+
+/-- Copy of `DyadicShells.ShellCounts.offsets`: the odd `u` with `0 < u < H`.
+`range H` bounds above and `0` is even, so `0 < u < H` is captured with no extra
+hypothesis. -/
+def Offsets (H : ℕ) : Finset ℕ := (range H).filter (fun u => Odd u)
+
+/-- Copy of `DyadicShells.ShellCounts.Cuu`: offsets with `M ∣ u`. -/
+def CountUU (M H : ℕ) : ℕ := ((Offsets H).filter (fun u => M ∣ u)).card
+
+/-- Copy of `DyadicShells.ShellCounts.CLL`: offsets with `M ∣ H - u`. -/
+def CountLL (M H : ℕ) : ℕ := ((Offsets H).filter (fun u => M ∣ (H - u))).card
+
+/-- Copy of `DyadicShells.ShellCounts.CRR`: offsets with `M ∣ H + u`. -/
+def CountRR (M H : ℕ) : ℕ := ((Offsets H).filter (fun u => M ∣ (H + u))).card
+
+/-- **Shell cut-off, divisibility form.** If `p² ≥ 2H` then `p²` divides none of
+the three forms, because each lies in `(0, 2H)`. No primality hypothesis: this is
+a property of the forms' range. -/
+def ShellCutoff : Prop :=
+  ∀ H u p : ℕ, 0 < u → u < H → 2 * H ≤ p ^ 2 →
+    ¬ p ^ 2 ∣ u ∧ ¬ p ^ 2 ∣ (H - u) ∧ ¬ p ^ 2 ∣ (H + u)
+
+/-- **Shell cut-off, defect form.** For `p² ≥ 2H` the shell's local defect at `p`
+vanishes identically, for every offset in range. -/
+def ShellDefectVanishes : Prop :=
+  ∀ H u p : ℕ, 0 < u → u < H → 2 * H ≤ p ^ 2 → ShellZ p H u = 0
+
+/-- **Shell exclusivity.** For an odd prime `p` and `H = 2^k`, at most one of the
+three forms is divisible by `p`: each pair would force `p ∣ H` or `p ∣ 2H`. -/
+def ShellExclusivity : Prop :=
+  ∀ k u p : ℕ, Nat.Prime p → Odd p → u < 2 ^ k →
+    ¬ (p ∣ u ∧ p ∣ (2 ^ k - u)) ∧
+    ¬ (p ∣ u ∧ p ∣ (2 ^ k + u)) ∧
+    ¬ (p ∣ (2 ^ k - u) ∧ p ∣ (2 ^ k + u))
+
+/-- **First counting identity.** For even `H` and any modulus `M`, the reflection
+`u ↦ H - u` is an involution of the odd offsets carrying `{M ∣ u}` onto
+`{M ∣ H - u}`, so the two counts agree. `M` carries no hypothesis. -/
+def ShellCountReflection : Prop :=
+  ∀ H M : ℕ, Even H → CountUU M H = CountLL M H
+
+/-- **Second counting identity.** For even `H` and any modulus `M`, the odd
+multiples of `M` below `2H` split into those below `H` and those above, and none
+equals `H` since `H` is even while the multiples counted are odd. -/
+def ShellCountSplit : Prop :=
+  ∀ H M : ℕ, Even H → CountUU M H + CountRR M H = CountUU M (2 * H)
+
 end DyadicShellsStatements

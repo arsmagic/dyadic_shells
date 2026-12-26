@@ -192,7 +192,11 @@ run_cmd do
     `DyadicShells.ShellCounts.pos_of_mem_offsets,
     `DyadicShells.ShellCounts.reflect_mem,
     `DyadicShells.ShellCounts.Cuu_eq_CLL,
-    `DyadicShells.ShellCounts.Cuu_eq_CLL_pow
+    `DyadicShells.ShellCounts.Cuu_eq_CLL_pow,
+    -- Target A §4f, second counting identity: the odd multiples of M below 2H
+    -- split at H, none of them equal to H since H is even.
+    `DyadicShells.ShellCounts.Cuu_add_CRR,
+    `DyadicShells.ShellCounts.Cuu_add_CRR_pow
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do

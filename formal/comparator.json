@@ -7,7 +7,12 @@
     "DyadicShellsStatements.prop42",
     "DyadicShellsStatements.target4MilestoneA",
     "DyadicShellsStatements.target4MilestoneB",
-    "DyadicShellsStatements.target4MilestoneC"
+    "DyadicShellsStatements.target4MilestoneC",
+    "DyadicShellsStatements.shellCutoff",
+    "DyadicShellsStatements.shellDefectVanishes",
+    "DyadicShellsStatements.shellExclusivity",
+    "DyadicShellsStatements.shellCountReflection",
+    "DyadicShellsStatements.shellCountSplit"
   ],
   "definition_names": [],
   "permitted_axioms": [
