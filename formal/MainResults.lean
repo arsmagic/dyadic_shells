@@ -206,4 +206,13 @@ def ShellCountTotalClosed : Prop :=
     CountUU M H + CountLL M H + CountRR M H
       = ((H - 1) / M + 1) / 2 + ((2 * H - 1) / M + 1) / 2
 
+/-- **Deficit bound.** The limit model expects `3H/(2M)` for the sum of the three
+same-form counts. Cleared of denominators, the actual sum differs from that by at
+most `2M`. This is the boundedness the analysis relies on, stated without real
+numbers, ceilings, or division by `M`. -/
+def ShellDeficitBound : Prop :=
+  ∀ H M : ℕ, Even H → Odd M →
+    2 * M * (CountUU M H + CountLL M H + CountRR M H) ≤ 3 * H + 2 * M ∧
+    3 * H ≤ 2 * M * (CountUU M H + CountLL M H + CountRR M H) + 2 * M
+
 end DyadicShellsStatements

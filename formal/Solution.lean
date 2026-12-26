@@ -84,3 +84,7 @@ theorem DyadicShellsStatements.shellCountClosedRR :
 theorem DyadicShellsStatements.shellCountTotalClosed :
     DyadicShellsStatements.ShellCountTotalClosed :=
   fun _ _ hH hM => DyadicShells.ShellCounts.total_closed hH hM
+
+theorem DyadicShellsStatements.shellDeficitBound :
+    DyadicShellsStatements.ShellDeficitBound :=
+  fun _ _ hH hM => DyadicShells.ShellCounts.total_deficit_bound hH hM

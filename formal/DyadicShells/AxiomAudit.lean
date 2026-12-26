@@ -204,7 +204,10 @@ run_cmd do
     `DyadicShells.ShellCounts.CLL_closed,
     `DyadicShells.ShellCounts.CRR_closed,
     `DyadicShells.ShellCounts.Cuu_add_CLL_add_CRR,
-    `DyadicShells.ShellCounts.total_closed
+    `DyadicShells.ShellCounts.total_closed,
+    -- Target A: the deficit against the limit model, cleared of denominators,
+    -- is bounded by 2M; this is the note's |f| <= 2.
+    `DyadicShells.ShellCounts.total_deficit_bound
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do
