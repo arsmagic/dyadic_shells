@@ -276,4 +276,33 @@ theorem total_closed {H M : ℕ} (hH : Even H) (hM : Odd M) :
       = ((H - 1) / M + 1) / 2 + ((2 * H - 1) / M + 1) / 2 := by
   rw [Cuu_add_CLL_add_CRR hH, Cuu_closed (H := H) hM, Cuu_closed (H := 2 * H) hM]
 
+/-- **A.8, deficit bound.** The limit model expects `3H/(2M)` for the sum of the
+three same-form counts. Cleared of denominators, the actual sum differs from
+that by at most `2M`:
+
+    3H - 2M  ≤  2M * (C_uu + C_LL + C_RR)  ≤  3H + 2M.
+
+This is the content the analysis uses — the note's `|f(A)| ≤ 2`, which makes the
+weighted sum converge — stated without real numbers, ceilings, or division by
+`M`. `Even H` and `Odd M` enter only through `total_closed`. -/
+theorem total_deficit_bound {H M : ℕ} (hH : Even H) (hM : Odd M) :
+    2 * M * (Cuu M H + CLL M H + CRR M H) ≤ 3 * H + 2 * M ∧
+    3 * H ≤ 2 * M * (Cuu M H + CLL M H + CRR M H) + 2 * M := by
+  have hM0 : 0 < M := by rcases hM with ⟨j, rfl⟩; omega
+  rw [total_closed hH hM]
+  have h1 : M * ((H - 1) / M) + (H - 1) % M = H - 1 := Nat.div_add_mod (H - 1) M
+  have h2 : M * ((2 * H - 1) / M) + (2 * H - 1) % M = 2 * H - 1 :=
+    Nat.div_add_mod (2 * H - 1) M
+  have hra : (H - 1) % M < M := Nat.mod_lt (H - 1) hM0
+  have hrb : (2 * H - 1) % M < M := Nat.mod_lt (2 * H - 1) hM0
+  set a := (H - 1) / M with hadef
+  set b := (2 * H - 1) / M with hbdef
+  have key : 2 * M * ((a + 1) / 2 + (b + 1) / 2)
+      = M * (2 * ((a + 1) / 2)) + M * (2 * ((b + 1) / 2)) := by ring
+  have ka : 2 * ((a + 1) / 2) = a + 1 ∨ 2 * ((a + 1) / 2) = a := by omega
+  have kb : 2 * ((b + 1) / 2) = b + 1 ∨ 2 * ((b + 1) / 2) = b := by omega
+  have ea : M * (a + 1) = M * a + M := by ring
+  have eb : M * (b + 1) = M * b + M := by ring
+  rcases ka with ka | ka <;> rcases kb with kb | kb <;> rw [key, ka, kb] <;> omega
+
 end DyadicShells.ShellCounts
