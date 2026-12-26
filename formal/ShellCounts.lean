@@ -14,8 +14,13 @@
   Route: a `Finset` bijection and parity arithmetic. No real numbers, no
   ceilings, no `A = H/M`.
 
-  What this does NOT give: `C_uu + C_RR` (the next target), the ceiling closed
-  forms, and nothing about sums over `(p, q, i, j)`.
+  Both identities of §4f are here: `C_uu = C_LL` by the reflection `u ↦ H - u`,
+  and `C_uu + C_RR = C_uu` at `2H` by splitting the odd multiples of `M` below
+  `2H` at `H`.
+
+  What this does NOT give: the ceiling closed forms themselves (they follow by
+  counting odd `t` with `t·M < H`, not done here), and nothing about sums over
+  `(p, q, i, j)`.
 
   Statement-fidelity notes:
   * `offsets H` is `(Finset.range H).filter Odd`.  `Finset.range H` is
@@ -100,6 +105,71 @@ theorem Cuu_eq_CLL {H M : ℕ} (hH : Even H) : Cuu M H = CLL M H := by
 /-- The shell's own case, `H = 2 ^ k` with `k ≥ 1`. -/
 theorem Cuu_eq_CLL_pow {k M : ℕ} (hk : 1 ≤ k) : Cuu M (2 ^ k) = CLL M (2 ^ k) := by
   refine Cuu_eq_CLL ?_
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  exact ⟨2 ^ j, by rw [pow_succ]; ring⟩
+
+/-- **§4f, second identity.** For even `H` and any modulus `M`,
+`C_uu + C_RR = C_uu` at `2H`: the odd multiples of `M` below `2H` split into
+those below `H` (the `u` form) and those above (the `H + u` form), and none
+equals `H`, since `H` is even while the multiples counted are odd. -/
+theorem Cuu_add_CRR {H M : ℕ} (hH : Even H) :
+    Cuu M H + CRR M H = Cuu M (2 * H) := by
+  classical
+  have hsplit :
+      (((offsets (2 * H)).filter (fun v => M ∣ v)).filter (fun v => v < H)).card
+      + (((offsets (2 * H)).filter (fun v => M ∣ v)).filter (fun v => ¬ v < H)).card
+      = Cuu M (2 * H) := by
+    unfold Cuu
+    simp only [Finset.card_eq_sum_ones]
+    exact Finset.sum_filter_add_sum_filter_not _ _ _
+  have hlow :
+      (((offsets (2 * H)).filter (fun v => M ∣ v)).filter (fun v => v < H)).card
+      = Cuu M H := by
+    unfold Cuu
+    congr 1
+    ext v
+    simp only [Finset.mem_filter, mem_offsets]
+    constructor
+    · rintro ⟨⟨⟨_, ho⟩, hd⟩, hlt⟩
+      exact ⟨⟨hlt, ho⟩, hd⟩
+    · rintro ⟨⟨hlt, ho⟩, hd⟩
+      exact ⟨⟨⟨by omega, ho⟩, hd⟩, hlt⟩
+  have hhigh :
+      (((offsets (2 * H)).filter (fun v => M ∣ v)).filter (fun v => ¬ v < H)).card
+      = CRR M H := by
+    unfold CRR
+    refine Finset.card_nbij' (fun v => v - H) (fun u => H + u) ?_ ?_ ?_ ?_
+    · intro v hv
+      simp only [Finset.mem_coe, Finset.mem_filter, mem_offsets] at hv ⊢
+      obtain ⟨⟨⟨hv2, hvo⟩, hvd⟩, hge⟩ := hv
+      have hH2 : H % 2 = 0 := Nat.even_iff.mp hH
+      have hv1 : v % 2 = 1 := Nat.odd_iff.mp hvo
+      have hback : H + (v - H) = v := by omega
+      refine ⟨⟨by omega, Nat.odd_iff.mpr (by omega)⟩, ?_⟩
+      rw [hback]
+      exact hvd
+    · intro u hu
+      simp only [Finset.mem_coe, Finset.mem_filter, mem_offsets] at hu ⊢
+      obtain ⟨⟨hlt, ho⟩, hd⟩ := hu
+      have hH2 : H % 2 = 0 := Nat.even_iff.mp hH
+      have hu1 : u % 2 = 1 := Nat.odd_iff.mp ho
+      exact ⟨⟨⟨by omega, Nat.odd_iff.mpr (by omega)⟩, hd⟩, by omega⟩
+    · intro v hv
+      simp only [Finset.mem_coe, Finset.mem_filter, mem_offsets] at hv
+      have hH2 : H % 2 = 0 := Nat.even_iff.mp hH
+      have hv1 : v % 2 = 1 := Nat.odd_iff.mp hv.1.1.2
+      have hge : ¬ v < H := hv.2
+      show H + (v - H) = v
+      omega
+    · intro u hu
+      show H + u - H = u
+      omega
+  omega
+
+/-- The shell's own case of the second identity, `H = 2 ^ k` with `k ≥ 1`. -/
+theorem Cuu_add_CRR_pow {k M : ℕ} (hk : 1 ≤ k) :
+    Cuu M (2 ^ k) + CRR M (2 ^ k) = Cuu M (2 * 2 ^ k) := by
+  refine Cuu_add_CRR ?_
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
   exact ⟨2 ^ j, by rw [pow_succ]; ring⟩
 
