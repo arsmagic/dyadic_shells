@@ -1,6 +1,6 @@
 name = "DyadicShells"
 version = "0.1.0"
-defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime", "FidelityGaps", "TwoAdicCoordinate"]
+defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime", "FidelityGaps", "TwoAdicCoordinate", "ShellRange", "ShellCounts"]
 
 [[lean_lib]]
 name = "DyadicShells"
@@ -71,3 +71,13 @@ scope = "leanprover-community"
 # Bumped from v4.24.0 to the Mathlib commit the eth/ formalization pins, which
 # tracks Lean v4.33.1 and has a known-good nanoda / lean4export second-kernel setup.
 rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+# Target A §4a, §4e: the cut-off lemma (Z_p vanishes for p^2 >= 2H) and the
+# exclusivity lemma (an odd prime divides at most one of u, H-u, H+u).
+[[lean_lib]]
+name = "ShellRange"
+
+# Target A §4f, first counting identity: C_uu = C_LL by the reflection
+# u -> H - u on the odd offsets. Even H only; M unrestricted.
+[[lean_lib]]
+name = "ShellCounts"
