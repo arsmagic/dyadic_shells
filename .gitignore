@@ -13,3 +13,13 @@ __pycache__/
 *.aux
 *.toc
 *.synctex.gz
+
+# build artifacts and local scratch
+formal/.lake/
+formal/.writetest
+formal/lakefile.toml.bak.*
+formal/build_shell_*.log
+lean_output.log
+lean_request.txt
+fidelity.log
+build-with-fidelity-gaps.log
