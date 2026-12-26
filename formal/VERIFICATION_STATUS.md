@@ -7,7 +7,51 @@
 **Current state.** All results of the paper [Version 11.11.04](https://doi.org/10.5281/zenodo.24576427) (27 Nov 2026), and
 Propositions 3.1, 4.1, 4.2 of v11.0.3, are Lean-proved. Verified commit named in the paper:
 [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4), Lean v4.33.1,
-Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`; since that commit, `main` has changed only documentation and comments/docstrings in `.lean` files (5 commits; `Challenge`, `HyperbolicSieve`, `MainResults`, `PaperIndex`, `Solution`). Independent rebuild on 2026-12-18 at `a70454b` (fresh clone, `lake exe cache get && lake build`, 8736 jobs): build completed successfully; 94 `depends on axioms` lines, only `propext` / `Classical.choice` / `Quot.sound` subsets; in-repo audit reports 32 declarations, all axioms permitted; no `sorryAx`, `ofReduceBool` or `sorry` warnings. This shows what Lean accepts, not that the statements match the paper (see the Caveat in `THEOREM_REGISTRY.md`). Per-statement
+Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical snapshot and `main` has moved past it.**
+
+**Three states, kept apart.**
+
+1. **Verification of v11.11.04 — historical, fixed.** Commit `58b7953`, Lean v4.33.1, Mathlib
+   `0df444a360eaa60ab8c11dca51a86af692955474`. Independent rebuild on 2026-12-18 at `a70454b` (fresh clone,
+   `lake exe cache get && lake build`, 8736 jobs): build completed successfully; 94 `depends on axioms` lines,
+   only `propext` / `Classical.choice` / `Quot.sound` subsets; in-repo audit reports 32 declarations, all axioms
+   permitted; no `sorryAx`, `ofReduceBool` or `sorry` warnings.
+
+2. **Corrigendum additions (11.11.05).** `FidelityGaps.lean` (`8607aaa`) closes four statement-fidelity gaps
+   of the corrigendum; `AxiomAuditExtra.lean` prints the axioms of 22 declarations that `AxiomAudit.lean` did
+   not list. These extend the corrigendum’s scope, not the v11.11.04 verification.
+
+3. **New research lines — covered by no published verification claim.** `TwoAdicCoordinate.lean` (`2bdc22c`,
+   `9a5d0bd`) — Research Response IV-B, Propositions 2 and 3 at finite level. `ShellRange.lean` and
+   `ShellCounts.lean` (`1a33d3d`, `dee1826`, `264354a`, `971a1d2`, `b8dc8b0`, `7ab1d79`) — the shell range,
+   exclusivity, the two counting identities and the closed forms of the abc / Target A line. In total, since
+   `58b7953`, `main` has gained **+1260 / −18 lines of Lean across eleven files, five of them new**, in nine
+   non-merge commits (`AxiomAuditExtra.lean` entered through a merge commit rather than its own diff). The new
+   files are `FidelityGaps.lean`, `AxiomAuditExtra.lean`, `TwoAdicCoordinate.lean`, `ShellRange.lean` and
+   `ShellCounts.lean`. Coverage of the abc preprint v1.3.1 is audited in
+   [`ABC_COVERAGE_AUDIT.md`](./ABC_COVERAGE_AUDIT.md): of 32 numbered statements, one is partially covered and
+   none fully. The Target A statements, their Lean declarations and the statement-fidelity differences are
+   recorded in the Target A note; eight of its eleven numbered statements are machine-checked.
+
+   *Verification record for state 3.* Current `main`: `2360671` (PR #31, 26 December 2026), Lean v4.33.1,
+   Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Local full build of all default targets: completed
+   successfully, 8744 jobs. In-repo axiom audit: **82 declarations, all axioms permitted** (`propext`,
+   `Classical.choice`, `Quot.sound` subsets only); no `sorryAx`, `ofReduceBool` or `native_decide`. Second-kernel
+   comparator: **15 theorem names** in `comparator.json`, matched by fifteen `sorry` statements in
+   `Challenge.lean` and fifteen proofs in `Solution.lean`. CI at `2360671` itself (push to `main`): Lean formal
+   verification run `51980178484`, second-kernel comparator run `51980178630` (`lean4export` + `nanoda`, run
+   under `landrun`), No-LaTeX-sources run `51980178627` — all three successful. The same three checks, plus
+   the pull-request builds, were green on the head of PR #31 (runs `51978980916` and `51978980964`); Graphify
+   is skipped on a billing cap and is not a verification check. The audited declarations are listed in `DyadicShells/AxiomAudit.lean`; the mapping of the
+   Target A statements to the manuscript, with the statement-fidelity differences, is in the Target A note
+   (`A_shell_identities.md`), not in this file.
+
+   *What this does not show.* That the Lean statements mean what the manuscript statements mean. The mapping
+   is read off the two texts by hand, as is the correspondence for every earlier statement; see the Caveat in
+   `THEOREM_REGISTRY.md`. A green build shows what Lean accepts, not that a Lean statement says what the paper
+   says.
+
+Per-statement
 table: [THEOREM_REGISTRY.md](./THEOREM_REGISTRY.md). The Target 1–3 sections below keep their original CI
 baselines (Lean 4.24.0, run numbers); the project was later moved to the v4.33.1 pin and the same files are rebuilt and
 axiom-audited by every CI run. An external human referee review has not been performed.
