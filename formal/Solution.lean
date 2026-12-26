@@ -68,3 +68,19 @@ theorem DyadicShellsStatements.shellCountReflection :
 theorem DyadicShellsStatements.shellCountSplit :
     DyadicShellsStatements.ShellCountSplit :=
   fun _ _ hH => DyadicShells.ShellCounts.Cuu_add_CRR hH
+
+theorem DyadicShellsStatements.shellOffsetsCard :
+    DyadicShellsStatements.ShellOffsetsCard :=
+  fun m => DyadicShells.ShellCounts.card_offsets m
+
+theorem DyadicShellsStatements.shellCountClosed :
+    DyadicShellsStatements.ShellCountClosed :=
+  fun _ _ hM => DyadicShells.ShellCounts.Cuu_closed hM
+
+theorem DyadicShellsStatements.shellCountClosedRR :
+    DyadicShellsStatements.ShellCountClosedRR :=
+  fun _ _ hH hM => DyadicShells.ShellCounts.CRR_closed hH hM
+
+theorem DyadicShellsStatements.shellCountTotalClosed :
+    DyadicShellsStatements.ShellCountTotalClosed :=
+  fun _ _ hH hM => DyadicShells.ShellCounts.total_closed hH hM

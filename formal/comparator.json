@@ -12,7 +12,11 @@
     "DyadicShellsStatements.shellDefectVanishes",
     "DyadicShellsStatements.shellExclusivity",
     "DyadicShellsStatements.shellCountReflection",
-    "DyadicShellsStatements.shellCountSplit"
+    "DyadicShellsStatements.shellCountSplit",
+    "DyadicShellsStatements.shellOffsetsCard",
+    "DyadicShellsStatements.shellCountClosed",
+    "DyadicShellsStatements.shellCountClosedRR",
+    "DyadicShellsStatements.shellCountTotalClosed"
   ],
   "definition_names": [],
   "permitted_axioms": [

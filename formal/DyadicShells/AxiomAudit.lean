@@ -196,7 +196,15 @@ run_cmd do
     -- Target A §4f, second counting identity: the odd multiples of M below 2H
     -- split at H, none of them equal to H since H is even.
     `DyadicShells.ShellCounts.Cuu_add_CRR,
-    `DyadicShells.ShellCounts.Cuu_add_CRR_pow
+    `DyadicShells.ShellCounts.Cuu_add_CRR_pow,
+    -- Target A, closed forms: the odd multiples of an odd M below H counted in
+    -- closed form; the L and R counts follow from the two identities above.
+    `DyadicShells.ShellCounts.card_offsets,
+    `DyadicShells.ShellCounts.Cuu_closed,
+    `DyadicShells.ShellCounts.CLL_closed,
+    `DyadicShells.ShellCounts.CRR_closed,
+    `DyadicShells.ShellCounts.Cuu_add_CLL_add_CRR,
+    `DyadicShells.ShellCounts.total_closed
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do

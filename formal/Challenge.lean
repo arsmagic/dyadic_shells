@@ -60,3 +60,23 @@ theorem DyadicShellsStatements.shellCountReflection :
 theorem DyadicShellsStatements.shellCountSplit :
     DyadicShellsStatements.ShellCountSplit := by
   sorry
+
+/-- Target A: the odd offsets below `m` number `⌊m/2⌋`. -/
+theorem DyadicShellsStatements.shellOffsetsCard :
+    DyadicShellsStatements.ShellOffsetsCard := by
+  sorry
+
+/-- Target A: closed form of the `u` count for odd `M`. -/
+theorem DyadicShellsStatements.shellCountClosed :
+    DyadicShellsStatements.ShellCountClosed := by
+  sorry
+
+/-- Target A: closed form of the `R` count. -/
+theorem DyadicShellsStatements.shellCountClosedRR :
+    DyadicShellsStatements.ShellCountClosedRR := by
+  sorry
+
+/-- Target A: closed form of the total of the three same-form counts. -/
+theorem DyadicShellsStatements.shellCountTotalClosed :
+    DyadicShellsStatements.ShellCountTotalClosed := by
+  sorry

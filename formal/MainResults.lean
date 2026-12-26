@@ -178,4 +178,32 @@ equals `H` since `H` is even while the multiples counted are odd. -/
 def ShellCountSplit : Prop :=
   ∀ H M : ℕ, Even H → CountUU M H + CountRR M H = CountUU M (2 * H)
 
+/-- **Odd offsets, counted.** The odd numbers below `m` number `⌊m/2⌋`. -/
+def ShellOffsetsCard : Prop :=
+  ∀ m : ℕ, (Offsets m).card = m / 2
+
+/-- **Closed form of the `u` count (A.7).** For odd `M`, the odd multiples of `M`
+below `H` number `(⌊(H-1)/M⌋ + 1)/2`, computed with `ℕ` division throughout.
+This is the note's `C_uu = ⌈(A-1)/2⌉` with `A = H/M`, stated without `ℝ`.
+`H` carries no hypothesis; `Odd M` is needed, since an even `M` divides no odd
+offset. -/
+def ShellCountClosed : Prop :=
+  ∀ H M : ℕ, Odd M → CountUU M H = ((H - 1) / M + 1) / 2
+
+/-- **Closed form of the `R` count.** A consequence of the split identity
+together with the closed form, not a separate count. -/
+def ShellCountClosedRR : Prop :=
+  ∀ H M : ℕ, Even H → Odd M →
+    CountRR M H = ((2 * H - 1) / M + 1) / 2 - ((H - 1) / M + 1) / 2
+
+/-- **Closed form of the total (A.8).** The three same-form counts add to the
+count at `H` plus the count at `2H`, both in closed form. The deficit against
+the limit model's `3H/(2M)` is the pair of ceiling defects of the note's
+`f(A) = 1 - psi((A-1)/2) - psi(A-1/2)`; that real-valued reading is not part of
+this statement. -/
+def ShellCountTotalClosed : Prop :=
+  ∀ H M : ℕ, Even H → Odd M →
+    CountUU M H + CountLL M H + CountRR M H
+      = ((H - 1) / M + 1) / 2 + ((2 * H - 1) / M + 1) / 2
+
 end DyadicShellsStatements
