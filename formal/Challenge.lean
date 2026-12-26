@@ -36,3 +36,27 @@ theorem DyadicShellsStatements.target4MilestoneB :
 theorem DyadicShellsStatements.target4MilestoneC :
     DyadicShellsStatements.Target4MilestoneC := by
   sorry
+
+/-- Target A: the shell cut-off, divisibility form. -/
+theorem DyadicShellsStatements.shellCutoff : DyadicShellsStatements.ShellCutoff := by
+  sorry
+
+/-- Target A: the shell cut-off, defect form. -/
+theorem DyadicShellsStatements.shellDefectVanishes :
+    DyadicShellsStatements.ShellDefectVanishes := by
+  sorry
+
+/-- Target A: shell exclusivity for an odd prime. -/
+theorem DyadicShellsStatements.shellExclusivity :
+    DyadicShellsStatements.ShellExclusivity := by
+  sorry
+
+/-- Target A: the first counting identity, `C_uu = C_LL`. -/
+theorem DyadicShellsStatements.shellCountReflection :
+    DyadicShellsStatements.ShellCountReflection := by
+  sorry
+
+/-- Target A: the second counting identity, `C_uu + C_RR = C_uu` at `2H`. -/
+theorem DyadicShellsStatements.shellCountSplit :
+    DyadicShellsStatements.ShellCountSplit := by
+  sorry
