@@ -30,8 +30,9 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    files are `FidelityGaps.lean`, `AxiomAuditExtra.lean`, `TwoAdicCoordinate.lean`, `ShellRange.lean` and
    `ShellCounts.lean`. Coverage of the abc preprint v1.3.1 is audited in
    [`ABC_COVERAGE_AUDIT.md`](./ABC_COVERAGE_AUDIT.md): of 32 numbered statements, one is partially covered and
-   none fully. The Target A statements, their Lean declarations and the statement-fidelity differences are
-   recorded in the Target A note; eight of its eleven numbered statements are machine-checked.
+   none fully. The Target A statements, their Lean declarations and their assurance levels are listed in
+   section 2a of `THEOREM_REGISTRY.md`; eight of the note's eleven numbered statements are machine-checked,
+   two are proved by hand and one is open.
 
    *Verification record for state 3.* Current `main`: `2360671` (PR #31, 26 December 2026), Lean v4.33.1,
    Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Local full build of all default targets: completed
@@ -42,9 +43,9 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    verification run `51980178484`, second-kernel comparator run `51980178630` (`lean4export` + `nanoda`, run
    under `landrun`), No-LaTeX-sources run `51980178627` — all three successful. The same three checks, plus
    the pull-request builds, were green on the head of PR #31 (runs `51978980916` and `51978980964`); Graphify
-   is skipped on a billing cap and is not a verification check. The audited declarations are listed in `DyadicShells/AxiomAudit.lean`; the mapping of the
-   Target A statements to the manuscript, with the statement-fidelity differences, is in the Target A note
-   (`A_shell_identities.md`), not in this file.
+   is skipped on a billing cap and is not a verification check. The audited declarations are listed in `DyadicShells/AxiomAudit.lean`; the
+   statement-fidelity differences for the Target A rows are held in an internal working note, available on
+   request, and summarised in the *Remark* column of `THEOREM_REGISTRY.md`.
 
    *What this does not show.* That the Lean statements mean what the manuscript statements mean. The mapping
    is read off the two texts by hand, as is the correspondence for every earlier statement; see the Caveat in

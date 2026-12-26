@@ -14,8 +14,8 @@ paper is covered, under which hypotheses, in which file.
   **K** = kernel build + axiom audit (no second kernel): compiled by the pinned Lean kernel, axioms printed by [`DyadicShells/AxiomAudit.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DyadicShells/AxiomAudit.lean) in CI
   (only `propext`, `Classical.choice`, `Quot.sound`; `sorryAx` / `ofReduceBool` fail the build).
 - **Axiom coverage.** `AxiomAudit.lean` does not print every declaration listed below; 22 further declarations are covered by [`AxiomAuditExtra.lean`](./AxiomAuditExtra.lean) (output in [`axiom-audit-extra.txt`](./axiom-audit-extra.txt), run by the author, not in CI). All printed sets are `propext`, `Classical.choice`, `Quot.sound`.
-- **Target A rows.** Section 2a below belongs to no published paper; its statements are recorded in the Target A
-  note and its file links point at [`2360671`](https://github.com/arsmagic/dyadic_shells/commit/2360671), not at
+- **Target A rows.** Section 2a below belongs to no published paper; its statements are recorded in an internal
+  working note, available on request, and its file links point at [`2360671`](https://github.com/arsmagic/dyadic_shells/commit/2360671), not at
   the verified commit of the paper.
 - **Caveat.** Lean checks proofs, not that a Lean statement says what the paper says. Statements below are copied from the
   sources; where the Lean form is not literally the paper's, the *Remark* column says so. No independent human review of
@@ -58,9 +58,9 @@ Family model in Lean: `sparseSets b t` = bit-position sets `S ⊆ {0..b−1}` wi
 
 ## 2a. Target A — the abc / dyadic-shell line (no published paper)
 
-These statements are not in any preprint. They are recorded as A.1–A.8 of the Target A note
-(`A_shell_identities.md`, internal, not for publication), which also carries the statement-fidelity differences
-for each row; the *Remark* column repeats only the ones a reader of this table must not miss. Links point at
+These statements are not in any preprint. They are numbered A.1–A.8 in an internal working note that also
+carries the full statement-fidelity differences for each row and is available on request; the *Remark* column
+repeats only the differences a reader of this table must not miss. Links point at
 [`2360671`](https://github.com/arsmagic/dyadic_shells/commit/2360671). `H` is even, `H = 2^k` where stated,
 `u` odd with `0 < u < H`, `L = H - u`, `R = H + u`, and `Z_p` is the shell's local defect at `p`.
 
@@ -81,7 +81,7 @@ for each row; the *Remark* column repeats only the ones a reader of this table m
 Non-vacuity by evaluation: `C_uu(3,16) = 3`, `C_RR(3,16) = 2`, `C_uu(5,64) = 6`, `C_RR(5,64) = 7`,
 `C_uu(7,256) = 18`, and the total at `M = 9`, `H = 256` is 42, each matching the closed form.
 
-Not formalised from the Target A note: the evaluation of the sawtooth integral
+Not formalised from that note: the evaluation of the sawtooth integral
 (`I_0 = sqrt 2 - 5/2 - zeta(1/2)/sqrt 2`), proved by hand; and the asymptotic that uses it, which is open.
 
 ## 3. How to re-verify
