@@ -173,4 +173,107 @@ theorem Cuu_add_CRR_pow {k M : ℕ} (hk : 1 ≤ k) :
   obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
   exact ⟨2 ^ j, by rw [pow_succ]; ring⟩
 
+/-! ### §4f closed forms (A.7, A.8) -/
+
+/-- Odd numbers below `m`, counted: `⌊m/2⌋`. The bijection is `j ↦ 2j+1`. -/
+lemma card_offsets (m : ℕ) : (offsets m).card = m / 2 := by
+  classical
+  have hcard : (offsets m).card = (Finset.range (m / 2)).card := by
+    refine Finset.card_nbij' (fun u => u / 2) (fun j => 2 * j + 1) ?_ ?_ ?_ ?_
+    · intro u hu
+      simp only [Finset.mem_coe, mem_offsets, Finset.mem_range] at hu ⊢
+      obtain ⟨hlt, ho⟩ := hu
+      have h1 : u % 2 = 1 := Nat.odd_iff.mp ho
+      omega
+    · intro j hj
+      simp only [Finset.mem_coe, Finset.mem_range, mem_offsets] at hj ⊢
+      exact ⟨by omega, Nat.odd_iff.mpr (by omega)⟩
+    · intro u hu
+      simp only [Finset.mem_coe, mem_offsets] at hu
+      have h1 : u % 2 = 1 := Nat.odd_iff.mp hu.2
+      show 2 * (u / 2) + 1 = u
+      omega
+    · intro j _
+      show (2 * j + 1) / 2 = j
+      omega
+  rw [hcard, Finset.card_range]
+
+/-- **§4f, closed form (A.7).** For odd `M`, the odd multiples of `M` below `H`
+are in bijection with the odd numbers below `(H-1)/M + 1`, via `u ↦ u / M`.
+Stated entirely in `ℕ`: the note's `C_uu = ⌈(A-1)/2⌉` with `A = H/M` is this
+after division, and `⌈n/2⌉ = (n+1)/2` in `ℕ`. `H` needs no hypothesis. -/
+theorem Cuu_closed {H M : ℕ} (hM : Odd M) :
+    Cuu M H = ((H - 1) / M + 1) / 2 := by
+  classical
+  have hM1 : M % 2 = 1 := Nat.odd_iff.mp hM
+  have hM0 : 0 < M := by omega
+  have hbij : Cuu M H = (offsets ((H - 1) / M + 1)).card := by
+    unfold Cuu
+    refine Finset.card_nbij' (fun u => u / M) (fun v => M * v) ?_ ?_ ?_ ?_
+    · intro u hu
+      simp only [Finset.mem_coe, Finset.mem_filter, mem_offsets] at hu ⊢
+      obtain ⟨⟨hlt, ho⟩, hd⟩ := hu
+      have hu1 : u % 2 = 1 := Nat.odd_iff.mp ho
+      have hq : M * (u / M) = u := Nat.mul_div_cancel' hd
+      have hdiv : u / M ≤ (H - 1) / M := Nat.div_le_div_right (by omega)
+      refine ⟨by omega, Nat.odd_iff.mpr ?_⟩
+      by_contra hcon
+      have h0 : (u / M) % 2 = 0 := by omega
+      have h2 : (M * (u / M)) % 2 = 0 := by rw [Nat.mul_mod, h0]; simp
+      rw [hq] at h2
+      omega
+    · intro v hv
+      simp only [Finset.mem_coe, Finset.mem_filter, mem_offsets] at hv ⊢
+      obtain ⟨hlt, ho⟩ := hv
+      have hv1 : v % 2 = 1 := Nat.odd_iff.mp ho
+      have hdpos : 1 ≤ (H - 1) / M := by omega
+      have hMle : M ≤ H - 1 := by
+        by_contra hcon
+        rw [Nat.div_eq_of_lt (by omega)] at hdpos
+        omega
+      have hmul : M * ((H - 1) / M) ≤ H - 1 := by
+        rw [Nat.mul_comm]
+        exact Nat.div_mul_le_self _ _
+      have hle : M * v ≤ H - 1 :=
+        le_trans (Nat.mul_le_mul (le_refl M) (by omega)) hmul
+      refine ⟨⟨by omega, Nat.odd_iff.mpr ?_⟩, ⟨v, rfl⟩⟩
+      rw [Nat.mul_mod, hM1, hv1]
+    · intro u hu
+      simp only [Finset.mem_coe, Finset.mem_filter] at hu
+      show M * (u / M) = u
+      exact Nat.mul_div_cancel' hu.2
+    · intro v _
+      show M * v / M = v
+      exact Nat.mul_div_cancel_left _ hM0
+  rw [hbij, card_offsets]
+
+/-- Closed form for the `L` count, from A.5. -/
+theorem CLL_closed {H M : ℕ} (hH : Even H) (hM : Odd M) :
+    CLL M H = ((H - 1) / M + 1) / 2 := by
+  rw [← Cuu_eq_CLL hH, Cuu_closed hM]
+
+/-- Closed form for the `R` count, from A.6: the two identities make the third
+count a consequence rather than a separate computation. -/
+theorem CRR_closed {H M : ℕ} (hH : Even H) (hM : Odd M) :
+    CRR M H = ((2 * H - 1) / M + 1) / 2 - ((H - 1) / M + 1) / 2 := by
+  have h := Cuu_add_CRR (H := H) (M := M) hH
+  rw [Cuu_closed (H := H) hM, Cuu_closed (H := 2 * H) hM] at h
+  omega
+
+/-- **A.8, counting form.** The three same-form counts add to the count at `H`
+plus the count at `2H`. No hypothesis on `M`. -/
+theorem Cuu_add_CLL_add_CRR {H M : ℕ} (hH : Even H) :
+    Cuu M H + CLL M H + CRR M H = Cuu M H + Cuu M (2 * H) := by
+  have h1 := Cuu_eq_CLL (H := H) (M := M) hH
+  have h2 := Cuu_add_CRR (H := H) (M := M) hH
+  omega
+
+/-- **A.8, closed form.** The total of the three counts in closed form. The
+deficit against the limit model's `3H/(2M)` is the two ceiling defects of the
+note's `f(A) = 1 - psi((A-1)/2) - psi(A-1/2)`. -/
+theorem total_closed {H M : ℕ} (hH : Even H) (hM : Odd M) :
+    Cuu M H + CLL M H + CRR M H
+      = ((H - 1) / M + 1) / 2 + ((2 * H - 1) / M + 1) / 2 := by
+  rw [Cuu_add_CLL_add_CRR hH, Cuu_closed (H := H) hM, Cuu_closed (H := 2 * H) hM]
+
 end DyadicShells.ShellCounts
