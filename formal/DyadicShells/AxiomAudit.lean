@@ -18,6 +18,8 @@ import DensityLimits
 import MultiplierPrime
 import FidelityGaps
 import TwoAdicCoordinate
+import ShellRange
+import ShellCounts
 
 /-!
 # Axiom audit (Target 1)
@@ -166,7 +168,31 @@ run_cmd do
     `DyadicShells.TwoAdicCoordinate.valuation_of_truncation_step,
     `DyadicShells.TwoAdicCoordinate.mul_coordSum_congr_one,
     `DyadicShells.TwoAdicCoordinate.coprime_two_pow_of_odd,
-    `DyadicShells.TwoAdicCoordinate.not_two_pow_succ_dvd_mul_coordSum_sub_one
+    `DyadicShells.TwoAdicCoordinate.not_two_pow_succ_dvd_mul_coordSum_sub_one,
+    -- Target A §4a: the cut-off lemma.  `sq_not_dvd_forms` and
+    -- `Z_eq_zero_of_two_mul_le_sq` carry no primality hypothesis: the cut-off is
+    -- a property of the forms' range, so the statements are stronger than the
+    -- note's.
+    `DyadicShells.ShellRange.not_dvd_of_lt_of_le,
+    `DyadicShells.ShellRange.forms_pos,
+    `DyadicShells.ShellRange.forms_lt_two_mul,
+    `DyadicShells.ShellRange.sq_not_dvd_forms,
+    `DyadicShells.ShellRange.padicValNat_le_one_of_sq_not_dvd,
+    `DyadicShells.ShellRange.Z_eq_zero_of_two_mul_le_sq,
+    -- Target A §4e: exclusivity — an odd prime divides at most one of u, H-u, H+u.
+    `DyadicShells.ShellRange.eq_two_of_dvd_two_pow,
+    `DyadicShells.ShellRange.not_dvd_two_pow_of_odd,
+    `DyadicShells.ShellRange.not_dvd_u_and_L,
+    `DyadicShells.ShellRange.not_dvd_u_and_R,
+    `DyadicShells.ShellRange.not_dvd_L_and_R,
+    `DyadicShells.ShellRange.at_most_one_form_dvd,
+    -- Target A §4f, first counting identity: C_uu = C_LL by the reflection
+    -- u ↦ H - u.  Needs only `Even H`; `M` is unrestricted.
+    `DyadicShells.ShellCounts.mem_offsets,
+    `DyadicShells.ShellCounts.pos_of_mem_offsets,
+    `DyadicShells.ShellCounts.reflect_mem,
+    `DyadicShells.ShellCounts.Cuu_eq_CLL,
+    `DyadicShells.ShellCounts.Cuu_eq_CLL_pow
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do
