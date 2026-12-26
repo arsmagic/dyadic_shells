@@ -80,3 +80,8 @@ theorem DyadicShellsStatements.shellCountClosedRR :
 theorem DyadicShellsStatements.shellCountTotalClosed :
     DyadicShellsStatements.ShellCountTotalClosed := by
   sorry
+
+/-- Target A: the deficit against the limit model is bounded by `2M`. -/
+theorem DyadicShellsStatements.shellDeficitBound :
+    DyadicShellsStatements.ShellDeficitBound := by
+  sorry

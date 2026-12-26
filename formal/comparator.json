@@ -16,7 +16,8 @@
     "DyadicShellsStatements.shellOffsetsCard",
     "DyadicShellsStatements.shellCountClosed",
     "DyadicShellsStatements.shellCountClosedRR",
-    "DyadicShellsStatements.shellCountTotalClosed"
+    "DyadicShellsStatements.shellCountTotalClosed",
+    "DyadicShellsStatements.shellDeficitBound"
   ],
   "definition_names": [],
   "permitted_axioms": [
