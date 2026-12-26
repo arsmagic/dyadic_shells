@@ -23,3 +23,6 @@ lean_output.log
 lean_request.txt
 fidelity.log
 build-with-fidelity-gaps.log
+Claude outputs/
+lean-watch.sh
+rf.sh

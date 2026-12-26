@@ -62,7 +62,12 @@ The [`formal/`](./formal) project machine-checks the results of the latest paper
 and the three propositions of v11.0.3 on which the series builds (Propositions 3.1, 4.1, 4.2).
 All results of v11.11.04 are Lean-proved; four of the statement-fidelity gaps listed in the corrigendum were closed afterwards in `formal/FidelityGaps.lean`; the scope of the verification (second-kernel comparator for part, kernel build plus axiom audit for the rest, differences between Lean statements and paper text) is stated in the corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824), which supersedes the wording of the 11.11.04 abstract and Section 9. The paper pins the verified source
 to commit [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4)
-(Lean 4.33.1, Mathlib `0df444a…`). Later commits on `main` change documentation and comments only.
+(Lean 4.33.1, Mathlib `0df444a…`). **That pin is a historical snapshot.** Since `58b7953`, `main` has
+gained Lean *proof* files in three separate tracks, none of which is part of the v11.11.04 verification:
+(i) corrigendum work — `FidelityGaps.lean` and `AxiomAuditExtra.lean`; (ii) Research Response IV-B —
+`TwoAdicCoordinate.lean` (Propositions 2 and 3 at finite level); (iii) the abc / Target A line —
+`ShellRange.lean` and `ShellCounts.lean`. The three states are kept apart in
+[`formal/VERIFICATION_STATUS.md`](./formal/VERIFICATION_STATUS.md).
 
 - **Second-kernel check (nanoda).** Propositions 3.1, 4.1, 4.2 of v11.0.3, the `N mod 8` reduction, the closed
   forms of Theorem 1 and the hyperbolic-sieve identity (Theorem 3) are re-checked by the comparator.

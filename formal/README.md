@@ -6,8 +6,11 @@
 [Version 11.11.04](https://doi.org/10.5281/zenodo.24576427) is Lean-proved, together with
 Propositions 3.1, 4.1 and 4.2 of [v11.0.3](https://doi.org/10.5281/zenodo.23135512). The paper pins the verified
 source to commit [`58b7953`](https://github.com/arsmagic/dyadic_shells/commit/58b7953b73828101296519fd58ee66a8806e5cb4)
-(Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`); later commits on `main` change documentation and
-comments only. An external human referee review has **not** been performed.
+(Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`). That pin is a historical snapshot: `main` has since gained proof files in three
+tracks that are **not** part of the v11.11.04 verification — corrigendum (`FidelityGaps.lean`,
+`AxiomAuditExtra.lean`), Research Response IV-B (`TwoAdicCoordinate.lean`), and the abc / Target A line
+(`ShellRange.lean`, `ShellCounts.lean`). See [VERIFICATION_STATUS.md](./VERIFICATION_STATUS.md) for the three
+states. An external human referee review has **not** been performed.
 
 - [Registry of formally proved statements](./THEOREM_REGISTRY.md) — one row per paper statement: exact Lean statement,
   hypotheses, verification level.
@@ -40,7 +43,7 @@ surface is the single short file `MainResults.lean`; for the rest, see the regis
 | `DyadicShells/TwoAdicSaturation.lean` | Proposition 4.2 (v11.0.3): uniform two-adic saturation |
 | `DyadicShells/TwoAdicExact.lean` | `passCard`, unit-square invariance, `N mod 8` reduction (Lemma 8, Proposition 9) |
 | `ClosedForms.lean` | Theorem 1: exact closed forms of `C_m(N)`; Corollary 2 bound `2^m < 24·C_m` |
-| `HyperbolicSieve.lean` | Theorem 3: `|L_{N,2^e,k}| = C_e(kN)/2` |
+| `HyperbolicSieve.lean` | Theorem 3: `\|L_{N,2^e,k}\| = C_e(kN)/2` |
 | `SquareCount.lean` | Lemma 6 (number of squares modulo `2^n`), Lemmas 5 and 7 components |
 | `DensityLimits.lean` | Corollary 2: `π_m > 1/24`, the three limits, sharpness of `1/24` |
 | `MultiplierPrime.lean` | Proposition 12: odd prime dividing the multiplier exactly once |

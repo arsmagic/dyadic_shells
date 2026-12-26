@@ -14,6 +14,9 @@ paper is covered, under which hypotheses, in which file.
   **K** = kernel build + axiom audit (no second kernel): compiled by the pinned Lean kernel, axioms printed by [`DyadicShells/AxiomAudit.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DyadicShells/AxiomAudit.lean) in CI
   (only `propext`, `Classical.choice`, `Quot.sound`; `sorryAx` / `ofReduceBool` fail the build).
 - **Axiom coverage.** `AxiomAudit.lean` does not print every declaration listed below; 22 further declarations are covered by [`AxiomAuditExtra.lean`](./AxiomAuditExtra.lean) (output in [`axiom-audit-extra.txt`](./axiom-audit-extra.txt), run by the author, not in CI). All printed sets are `propext`, `Classical.choice`, `Quot.sound`.
+- **Target A rows.** Section 2a below belongs to no published paper; its statements are recorded in an internal
+  working note, available on request, and its file links point at [`2360671`](https://github.com/arsmagic/dyadic_shells/commit/2360671), not at
+  the verified commit of the paper.
 - **Caveat.** Lean checks proofs, not that a Lean statement says what the paper says. Statements below are copied from the
   sources; where the Lean form is not literally the paper's, the *Remark* column says so. No independent human review of
   statement fidelity has been performed.
@@ -27,7 +30,7 @@ Notation: `passCard N` = number of `A ∈ ZMod (2^m)` with `A² − N` a square;
 | Paper | Lean declaration (file) | Hypotheses and conclusion | Level |
 |---|---|---|---|
 | Prop. 3.1 | `DyadicShells.prop31_factor_recovery` ([`DyadicShells/Soundness.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DyadicShells/Soundness.lean)); statement `Prop31` | `p q` prime; `a b > 0`; `a, b < min p q`; `2A = a·p + b·q`; `t = a·p − A` (in ℤ) ⇒ `gcd(A+t, pq) = p ∧ gcd(A−t, pq) = q` | C |
-| Prop. 4.1 | `DyadicShells.qr_exact_pass_count` ([`DyadicShells/QRSieve.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DyadicShells/QRSieve.lean)); statement `Prop41` | any finite field `F`, `ringChar F ≠ 2`, `N ≠ 0` ⇒ `#{A : A² − N square or 0} = (|F| + χ(N))/2` (Lean states it in ℤ with `/ 2`) | C |
+| Prop. 4.1 | `DyadicShells.qr_exact_pass_count` ([`DyadicShells/QRSieve.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DyadicShells/QRSieve.lean)); statement `Prop41` | any finite field `F`, `ringChar F ≠ 2`, `N ≠ 0` ⇒ `#{A : A² − N square or 0} = (\|F\| + χ(N))/2` (Lean states it in ℤ with `/ 2`) | C |
 | Prop. 4.2 | `DyadicShells.twoadic_saturation` ([`DyadicShells/TwoAdicSaturation.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DyadicShells/TwoAdicSaturation.lean)); statement `Prop42` | `N` odd, `N ≥ 3` ⇒ `∃ v ∀ m, 2^m ≤ 2^(2v+3)·#{A < 2^m : ∃ y, A² ≡ N + y² (mod 2^m)}` | C |
 
 ## 2. v11.11.04: statements of the paper
@@ -41,7 +44,7 @@ Notation: `passCard N` = number of `A ∈ ZMod (2^m)` with `A² − N` a square;
 | Prop. 9 | `DyadicShells.passCard_eq_of_modEq_eight` (same) | `N, N'` odd, `N ≡ N' (mod 8)` ⇒ `passCard N = passCard N'` mod `2^m` for all `m` | C (`Target4MilestoneA`) | |
 | Theorem 1 | `ClosedForms.passCard_three_mod_four`, `passCard_five_mod_eight`, `passCard_one_mod_eight_even`, `passCard_one_mod_eight_odd`, `passCard_base`, `passCard_three_base`, `passCard_five_base`, `passCard_one_mod_eight_base` ([`ClosedForms.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/ClosedForms.lean)) | `N ≡ 3 (4)`, `m ≥ 3` ⇒ `C_m = 2^(m−2)`; `N ≡ 5 (8)`, `m ≥ 5` ⇒ `2^(m−3)`; `N ≡ 1 (8)`: `3C_m = 2^(m−3)+16` (`m ≥ 6` even), `+20` (`m ≥ 5` odd); `C_1 = C_2 = 2` | C (`Target4MilestoneB`: the four closed forms and the density) | Paper's `C_m = 4·s(m−4)` for `N ≡ 1 (8)` is not stated in this form in Lean; the explicit closed forms are |
 | Corollary 2 | `ClosedForms.passCard_density`; `DensityLimits.passDensity_gt`, `tendsto_passDensity_three`, `_five`, `tendsto_passDensity_one`, `passDensity_sharp` ([`DensityLimits.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/DensityLimits.lean)) | `N` odd ⇒ `2^m < 24·C_m` (every `m`); `π_m = C_m/2^m → 1/4, 1/8, 1/24` for `N ≡ 3 (4)`, `5 (8)`, `1 (8)`; if `c ≤ π_m(N)` for all odd `N`, all `m`, then `c ≤ 1/24` | K; the bound `passCard_density` is also in C (`Target4MilestoneB`) | |
-| Theorem 3 | `HyperbolicSieve.two_mul_card_hyperbolicSieve`, `card_hyperbolicSieve_eq_half` ([`HyperbolicSieve.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/HyperbolicSieve.lean)) | `N, k` odd, `e ≥ 1` ⇒ `2·|L_{N,2^e,k}| = C_e(kN)` (and `|L| = C_e(kN)/2`) | C (`Target4MilestoneC`) | Table of small `e` and the `e ≥ 5` recursion in the paper are consequences of Theorem 1 and 3, not separate Lean theorems |
+| Theorem 3 | `HyperbolicSieve.two_mul_card_hyperbolicSieve`, `card_hyperbolicSieve_eq_half` ([`HyperbolicSieve.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/HyperbolicSieve.lean)) | `N, k` odd, `e ≥ 1` ⇒ `2·\|L_{N,2^e,k}\| = C_e(kN)` (and `\|L\| = C_e(kN)/2`) | C (`Target4MilestoneC`) | Table of small `e` and the `e ≥ 5` recursion in the paper are consequences of Theorem 1 and 3, not separate Lean theorems |
 | Prop. 12 | `MultiplierPrime.passCard_multiplier_prime` ([`MultiplierPrime.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/MultiplierPrime.lean)) | `p` odd prime, `K ∈ ℤ`, `p ∣ K`, `p² ∤ K`, `e ≥ 2` ⇒ `passCard (K : ZMod (p^e)) = p^e − p^(e−1)` | K | |
 | Prop. 13 | `SparseBias.gate_three_mod_eight`, `gate_seven_mod_eight` ([`SparseBias.lean`](https://github.com/arsmagic/dyadic_shells/blob/58b7953b73828101296519fd58ee66a8806e5cb4/formal/SparseBias.lean)) | `8 ∣ 2^k`, `N ≡ 3` (resp. 7) `(mod 8)` ⇒ `A² − N` square in `ZMod (2^k)` ⇔ `A mod 8 ∈ {2, 6}` (resp. `{0, 4}`) | K | Equivalent to the paper's `A ≡ 2 (4)` / `A ≡ 0 (4)` |
 | Prop. 14 | `SparseBias.gate_five_mod_eight`, `gate_five_count_mod32`, `castHom_N_five_cases` (same) | `32 ∣ 2^k`, `N ≡ 5 (mod 8)` ⇒ square ⇔ `A² − N ≡ 4 (mod 32)` | K | The "two classes `±s mod 16`" description is not a separate Lean statement |
@@ -52,6 +55,34 @@ Notation: `passCard N` = number of `A ∈ ZMod (2^m)` with `A² − N` a square;
 
 Family model in Lean: `sparseSets b t` = bit-position sets `S ⊆ {0..b−1}` with `|S| ≤ t`, `offset S = Σ_(i∈S) 2^i`,
 `passFrac P A₀ b t = #{S : P (A₀ + offset S)} / |sparseSets b t|`.
+
+## 2a. Target A — the abc / dyadic-shell line (no published paper)
+
+These statements are not in any preprint. They are numbered A.1–A.8 in an internal working note that also
+carries the full statement-fidelity differences for each row and is available on request; the *Remark* column
+repeats only the differences a reader of this table must not miss. Links point at
+[`2360671`](https://github.com/arsmagic/dyadic_shells/commit/2360671). `H` is even, `H = 2^k` where stated,
+`u` odd with `0 < u < H`, `L = H - u`, `R = H + u`, and `Z_p` is the shell's local defect at `p`.
+
+| Note | Lean declaration (module) | Hypotheses and conclusion | Level | Remark |
+|---|---|---|---|---|
+| A.1 | `ShellRange.forms_pos`, `forms_lt_two_mul` ([`ShellRange.lean`](https://github.com/arsmagic/dyadic_shells/blob/2360671/formal/ShellRange.lean)) | `0 < u`, `u < H` ⇒ `u, L, R > 0` and all three `< 2H` | K | |
+| A.2 | `ShellRange.sq_not_dvd_forms`; statement `ShellCutoff` | `0 < u`, `u < H`, `2H ≤ p²` ⇒ `p² ∤ u`, `p² ∤ L`, `p² ∤ R` | C | No primality hypothesis on `p` and no evenness on `H`; stronger than the note needs |
+| A.3 | `ShellRange.Z_eq_zero_of_two_mul_le_sq`; statement `ShellDefectVanishes` | same hypotheses ⇒ `Z_p(H,u) = 0` | C | `defect p m = padicValNat p m - 1` in `ℕ`, i.e. truncated: `max(v_p - 1, 0)` |
+| A.4 | `ShellRange.at_most_one_form_dvd`; statement `ShellExclusivity` | `p` prime and odd, `u < 2^k` ⇒ at most one of `u, L, R` is divisible by `p` | C | Lean fixes `H = 2^k`; no hypothesis that `u` is odd or positive |
+| A.5 | `ShellCounts.Cuu_eq_CLL` ([`ShellCounts.lean`](https://github.com/arsmagic/dyadic_shells/blob/2360671/formal/ShellCounts.lean)); statement `ShellCountReflection` | `H` even ⇒ `C_uu(M,H) = C_LL(M,H)` | C | No hypothesis on `M` at all |
+| A.6 | `ShellCounts.Cuu_add_CRR`; statement `ShellCountSplit` | `H` even ⇒ `C_uu(M,H) + C_RR(M,H) = C_uu(M,2H)` | C | No hypothesis on `M` at all |
+| A.7 | `ShellCounts.Cuu_closed`; statement `ShellCountClosed` | `M` odd ⇒ `C_uu(M,H) = ((H-1)/M + 1)/2`, all divisions in `ℕ` | C | The note's `⌈(A-1)/2⌉`, `A = H/M`, is the same number, but that equivalence is **not** part of the Lean statement |
+| A.7a | `ShellCounts.card_offsets`; statement `ShellOffsetsCard` | the odd numbers below `m` number `m / 2` in `ℕ` | C | Explicit argument `m`, unlike the other four |
+| A.7b | `ShellCounts.CLL_closed` | `H` even, `M` odd ⇒ `C_LL` has the same closed form | K | Derived from A.5, not counted separately |
+| A.7c | `ShellCounts.CRR_closed`; statement `ShellCountClosedRR` | `H` even, `M` odd ⇒ `C_RR(M,H) = ((2H-1)/M + 1)/2 - ((H-1)/M + 1)/2` | C | Derived from A.6 |
+| A.8 | `ShellCounts.Cuu_add_CLL_add_CRR` (K), `total_closed`; statement `ShellCountTotalClosed` | `H` even ⇒ `C_uu + C_LL + C_RR = C_uu(M,H) + C_uu(M,2H)`, and in closed form for odd `M` | C | **An identity between counts only.** The reading of its deficit as the sawtooth `1 - psi((A-1)/2) - psi(A-1/2)` is excluded, as the docstring states, and is proved by hand only |
+
+Non-vacuity by evaluation: `C_uu(3,16) = 3`, `C_RR(3,16) = 2`, `C_uu(5,64) = 6`, `C_RR(5,64) = 7`,
+`C_uu(7,256) = 18`, and the total at `M = 9`, `H = 256` is 42, each matching the closed form.
+
+Not formalised from that note: the evaluation of the sawtooth integral
+(`I_0 = sqrt 2 - 5/2 - zeta(1/2)/sqrt 2`), proved by hand; and the asymptotic that uses it, which is open.
 
 ## 3. How to re-verify
 
