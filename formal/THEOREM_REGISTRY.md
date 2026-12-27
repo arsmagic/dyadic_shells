@@ -15,7 +15,7 @@ paper is covered, under which hypotheses, in which file.
   (only `propext`, `Classical.choice`, `Quot.sound`; `sorryAx` / `ofReduceBool` fail the build).
 - **Axiom coverage.** `AxiomAudit.lean` does not print every declaration listed below; 22 further declarations are covered by [`AxiomAuditExtra.lean`](./AxiomAuditExtra.lean) (output in [`axiom-audit-extra.txt`](./axiom-audit-extra.txt), run by the author, not in CI). All printed sets are `propext`, `Classical.choice`, `Quot.sound`.
 - **Target A rows.** Section 2a below belongs to no published paper; its statements are recorded in an internal
-  working note, available on request, and its file links point at [`2360671`](https://github.com/arsmagic/dyadic_shells/commit/2360671), not at
+  working note, available on request, and its file links point at [`1217cf9`](https://github.com/arsmagic/dyadic_shells/commit/1217cf9), not at
   the verified commit of the paper.
 - **Caveat.** Lean checks proofs, not that a Lean statement says what the paper says. Statements below are copied from the
   sources; where the Lean form is not literally the paper's, the *Remark* column says so. No independent human review of
@@ -58,31 +58,40 @@ Family model in Lean: `sparseSets b t` = bit-position sets `S ⊆ {0..b−1}` wi
 
 ## 2a. Target A — the abc / dyadic-shell line (no published paper)
 
-These statements are not in any preprint. They are numbered A.1–A.8 in an internal working note that also
+These statements are not in any preprint. They are numbered A.1–A.8r in an internal working note that also
 carries the full statement-fidelity differences for each row and is available on request; the *Remark* column
 repeats only the differences a reader of this table must not miss. Links point at
-[`2360671`](https://github.com/arsmagic/dyadic_shells/commit/2360671). `H` is even, `H = 2^k` where stated,
+[`1217cf9`](https://github.com/arsmagic/dyadic_shells/commit/1217cf9). `H` is even, `H = 2^k` where stated,
 `u` odd with `0 < u < H`, `L = H - u`, `R = H + u`, and `Z_p` is the shell's local defect at `p`.
 
 | Note | Lean declaration (module) | Hypotheses and conclusion | Level | Remark |
 |---|---|---|---|---|
-| A.1 | `ShellRange.forms_pos`, `forms_lt_two_mul` ([`ShellRange.lean`](https://github.com/arsmagic/dyadic_shells/blob/2360671/formal/ShellRange.lean)) | `0 < u`, `u < H` ⇒ `u, L, R > 0` and all three `< 2H` | K | |
+| A.1 | `ShellRange.forms_pos`, `forms_lt_two_mul` ([`ShellRange.lean`](https://github.com/arsmagic/dyadic_shells/blob/1217cf9/formal/ShellRange.lean)) | `0 < u`, `u < H` ⇒ `u, L, R > 0` and all three `< 2H` | K | |
 | A.2 | `ShellRange.sq_not_dvd_forms`; statement `ShellCutoff` | `0 < u`, `u < H`, `2H ≤ p²` ⇒ `p² ∤ u`, `p² ∤ L`, `p² ∤ R` | C | No primality hypothesis on `p` and no evenness on `H`; stronger than the note needs |
 | A.3 | `ShellRange.Z_eq_zero_of_two_mul_le_sq`; statement `ShellDefectVanishes` | same hypotheses ⇒ `Z_p(H,u) = 0` | C | `defect p m = padicValNat p m - 1` in `ℕ`, i.e. truncated: `max(v_p - 1, 0)` |
 | A.4 | `ShellRange.at_most_one_form_dvd`; statement `ShellExclusivity` | `p` prime and odd, `u < 2^k` ⇒ at most one of `u, L, R` is divisible by `p` | C | Lean fixes `H = 2^k`; no hypothesis that `u` is odd or positive |
-| A.5 | `ShellCounts.Cuu_eq_CLL` ([`ShellCounts.lean`](https://github.com/arsmagic/dyadic_shells/blob/2360671/formal/ShellCounts.lean)); statement `ShellCountReflection` | `H` even ⇒ `C_uu(M,H) = C_LL(M,H)` | C | No hypothesis on `M` at all |
+| A.5 | `ShellCounts.Cuu_eq_CLL` ([`ShellCounts.lean`](https://github.com/arsmagic/dyadic_shells/blob/1217cf9/formal/ShellCounts.lean)); statement `ShellCountReflection` | `H` even ⇒ `C_uu(M,H) = C_LL(M,H)` | C | No hypothesis on `M` at all |
 | A.6 | `ShellCounts.Cuu_add_CRR`; statement `ShellCountSplit` | `H` even ⇒ `C_uu(M,H) + C_RR(M,H) = C_uu(M,2H)` | C | No hypothesis on `M` at all |
 | A.7 | `ShellCounts.Cuu_closed`; statement `ShellCountClosed` | `M` odd ⇒ `C_uu(M,H) = ((H-1)/M + 1)/2`, all divisions in `ℕ` | C | The note's `⌈(A-1)/2⌉`, `A = H/M`, is the same number, but that equivalence is **not** part of the Lean statement |
 | A.7a | `ShellCounts.card_offsets`; statement `ShellOffsetsCard` | the odd numbers below `m` number `m / 2` in `ℕ` | C | Explicit argument `m`, unlike the other four |
 | A.7b | `ShellCounts.CLL_closed` | `H` even, `M` odd ⇒ `C_LL` has the same closed form | K | Derived from A.5, not counted separately |
 | A.7c | `ShellCounts.CRR_closed`; statement `ShellCountClosedRR` | `H` even, `M` odd ⇒ `C_RR(M,H) = ((2H-1)/M + 1)/2 - ((H-1)/M + 1)/2` | C | Derived from A.6 |
-| A.8 | `ShellCounts.Cuu_add_CLL_add_CRR` (K), `total_closed`; statement `ShellCountTotalClosed` | `H` even ⇒ `C_uu + C_LL + C_RR = C_uu(M,H) + C_uu(M,2H)`, and in closed form for odd `M` | C | **An identity between counts only.** The reading of its deficit as the sawtooth `1 - psi((A-1)/2) - psi(A-1/2)` is excluded, as the docstring states, and is proved by hand only |
+| A.8 | `ShellCounts.Cuu_add_CLL_add_CRR` (K), `total_closed`; statement `ShellCountTotalClosed` | `H` even ⇒ `C_uu + C_LL + C_RR = C_uu(M,H) + C_uu(M,2H)`, and in closed form for odd `M` | C | **An identity between counts only.** The reading of its deficit as the sawtooth `1 - psi((A-1)/2) - psi(A-1/2)` is no part of this statement, as the docstring says; that reading is A.8r, machine-checked in residue form |
+| A.8b | `ShellCounts.total_deficit_bound`; statement `ShellDeficitBound` | `H` even, `M` odd ⇒ `3H - 2M ≤ 2M·(C_uu + C_LL + C_RR) ≤ 3H + 2M` | C | Bounds the deficit; A.8r identifies it |
+| A.8w | `ShellCounts.Cuu_window`, `Cuu_window_two_mul` ([`ShellCounts.lean`](https://github.com/arsmagic/dyadic_shells/blob/1217cf9/formal/ShellCounts.lean)); statement `ShellWindow` | `M` odd ⇒ `H ≤ 2M·C_uu(M,H) + M < H + 2M` | C | No hypothesis on `H`; the upper bound is attained |
+| A.8r | `ShellCounts.total_sawtooth`; statement `ShellSawtooth` | `H` even, `M` odd ⇒ `2M·(C_uu + C_LL + C_RR) + 2M = 3H + r₁ + r₂`, with `r₁`, `r₂` the two differences bounded by A.8w at `H` and at `2H` | C | **The residue form, not the `ψ` form.** That `r₁`, `r₂` are the ceiling defects `ψ((A-1)/2)`, `ψ(A-1/2)` scaled by `2M` follows from divisibility and uniqueness of the residue, and is read off by hand; it is in no Lean statement |
 
 Non-vacuity by evaluation: `C_uu(3,16) = 3`, `C_RR(3,16) = 2`, `C_uu(5,64) = 6`, `C_RR(5,64) = 7`,
-`C_uu(7,256) = 18`, and the total at `M = 9`, `H = 256` is 42, each matching the closed form.
+`C_uu(7,256) = 18`, and the total at `M = 9`, `H = 256` is 42, each matching the closed form. For A.8r, both
+sides of the identity evaluate to `54`, `200` and `3102` at `(H,M)` equal to `(16,3)`, `(64,5)` and `(1024,11)`,
+with `(r₁,r₂)` equal to `(5,1)`, `(1,7)` and `(21,9)` — the residues are non-zero and differ from each other, so
+the identity is not satisfied trivially. Outside Lean the identity was checked on 299850 pairs `(H, M)` and the
+window on 499800, with no violation.
 
-Not formalised from that note: the evaluation of the sawtooth integral
-(`I_0 = sqrt 2 - 5/2 - zeta(1/2)/sqrt 2`), proved by hand; and the asymptotic that uses it, which is open.
+Not formalised from that note, as of `1217cf9`: the evaluation of the sawtooth integral
+(`I_0 = sqrt 2 - 5/2 - zeta(1/2)/sqrt 2`), proved by hand — the pinned Mathlib carries no integral
+representation of `riemannZeta`, and none of its series representations reaches `s = 1/2`; and the asymptotic
+that uses it, which is open. Every statement of the note that needs no real analysis is machine-checked.
 
 ## 3. How to re-verify
 
