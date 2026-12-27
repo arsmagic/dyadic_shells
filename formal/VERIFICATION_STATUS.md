@@ -37,7 +37,7 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    *Verification record for state 3.* Verified at `6bff0d9` (PR #35, 27 December 2026), Lean v4.33.1,
    Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. That is the last commit which changed Lean sources
    or the comparator; documentation-only commits after it do not change state 3, and the next code merge
-   requires a new record. In-repo axiom audit: **90 declarations, all axioms permitted** (`propext`,
+   requires a new record. In-repo axiom audit: **86 declarations, all axioms permitted** (`propext`,
    `Classical.choice`, `Quot.sound` subsets only); no `sorryAx`, `ofReduceBool` or `native_decide`. Second-kernel
    comparator: **18 theorem names** in `comparator.json`, matched by eighteen `sorry` statements in
    `Challenge.lean` and eighteen proofs in `Solution.lean`. CI at `6bff0d9` itself (push to `main`): Lean formal
@@ -51,17 +51,26 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
 
    | commit | PR | audited declarations | comparator names | run ids |
    |---|---|---|---|---|
-   | `2360671` | #31, 26 Dec | 86 | 15 | `51980178484` / `51980178630` / `51980178627` |
-   | `58bda4c` | #32, 26 Dec | 86 | 15 | `51985450403` / `51985450476` / `51985450387` |
-   | `99f18ec` | #33, 26 Dec | 87 | 16 | `51993891551` / `51993891696` / `51993891737` |
-   | `1217cf9` | #34, 27 Dec | 90 | 18 | `52121302788` / `52121302919` / `52121302858` |
-   | `6bff0d9` | #35, 27 Dec | 90 | 18 | `52133193927` / `52133193821` / `52133193830` |
+   | `2360671` | #31, 26 Dec | 82 | 15 | `51980178484` / `51980178630` / `51980178627` |
+   | `58bda4c` | #32, 26 Dec | 82 | 15 | `51985450403` / `51985450476` / `51985450387` |
+   | `99f18ec` | #33, 26 Dec | 83 | 16 | `51993891551` / `51993891696` / `51993891737` |
+   | `1217cf9` | #34, 27 Dec | 86 | 18 | `52121302788` / `52121302919` / `52121302858` |
+   | `6bff0d9` | #35, 27 Dec | 86 | 18 | `52133193927` / `52133193821` / `52133193830` |
 
-   *Corrections to this record, 27 December 2026.* An earlier version gave **82** audited
-   declarations at `2360671`; the audit reports 86 there, and 82 was a transcription error. The
-   local full build of 8744 jobs was performed at `2360671`; **no local full build has been run at
-   `6bff0d9`**, where the evidence for state 3 is the CI runs above. The pull-request builds green
-   on the head of PR #31 were runs `51978980916` and `51978980964`.
+   *Corrections to this record, 27 December 2026.* The local full build of 8744 jobs was
+   performed at `2360671`; **no local full build has been run at `6bff0d9`**, where the evidence
+   for state 3 is the CI runs above. The pull-request builds green on the head of PR #31 were runs
+   `51978980916` and `51978980964`.
+
+   *A correction that was itself wrong, and how to avoid repeating it.* Commit `7150857` changed
+   the figure at `2360671` from 82 to 86 and the current figure to 90, on the strength of a static
+   recount of the `wanted` array. **Those numbers were wrong and 82 was right.** The recount
+   collected every backtick-prefixed identifier inside the array, and the array contains comment
+   lines that mention declarations in backticks — four such names, added with PR #28 — so every
+   figure from `9caf917` onward came out four too high. The true series is 32, 57, 74, 76, 82, 82,
+   83, 86, 86 at `58b7953`, `f4402e5`, `9caf917`, `589db28`, `2360671`, `58bda4c`, `99f18ec`,
+   `1217cf9`, `6bff0d9`. **Any recount of this figure must skip comment lines**, or better, be
+   read off the audit's own `logInfo` line in a CI log rather than reconstructed from source.
 
    Graphify is skipped on a billing cap and is not a verification check. The audited declarations are listed in `DyadicShells/AxiomAudit.lean`; the
    statement-fidelity differences for the Target A rows are held in an internal working note, available on
