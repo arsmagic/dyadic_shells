@@ -58,10 +58,12 @@ Family model in Lean: `sparseSets b t` = bit-position sets `S ⊆ {0..b−1}` wi
 
 ## 2a. Target A — the abc / dyadic-shell line (no published paper)
 
-These statements are not in any preprint. They are numbered A.1–A.8r in an internal working note that also
+These statements are not in any preprint. They are numbered A.1–A.8h in an internal working note that also
 carries the full statement-fidelity differences for each row and is available on request; the *Remark* column
 repeats only the differences a reader of this table must not miss. Links point at
-[`1217cf9`](https://github.com/arsmagic/dyadic_shells/commit/1217cf9). `H` is even, `H = 2^k` where stated,
+[`1217cf9`](https://github.com/arsmagic/dyadic_shells/commit/1217cf9), except rows A.8f–A.8h,
+whose module arrived later and which link at
+[`9b5e0e7`](https://github.com/arsmagic/dyadic_shells/commit/9b5e0e7). `H` is even, `H = 2^k` where stated,
 `u` odd with `0 < u < H`, `L = H - u`, `R = H + u`, and `Z_p` is the shell's local defect at `p`.
 
 | Note | Lean declaration (module) | Hypotheses and conclusion | Level | Remark |
@@ -76,10 +78,14 @@ repeats only the differences a reader of this table must not miss. Links point a
 | A.7a | `ShellCounts.card_offsets`; statement `ShellOffsetsCard` | the odd numbers below `m` number `m / 2` in `ℕ` | C | Explicit argument `m`, unlike the other four |
 | A.7b | `ShellCounts.CLL_closed` | `H` even, `M` odd ⇒ `C_LL` has the same closed form | K | Derived from A.5, not counted separately |
 | A.7c | `ShellCounts.CRR_closed`; statement `ShellCountClosedRR` | `H` even, `M` odd ⇒ `C_RR(M,H) = ((2H-1)/M + 1)/2 - ((H-1)/M + 1)/2` | C | Derived from A.6 |
-| A.8 | `ShellCounts.Cuu_add_CLL_add_CRR` (K), `total_closed`; statement `ShellCountTotalClosed` | `H` even ⇒ `C_uu + C_LL + C_RR = C_uu(M,H) + C_uu(M,2H)`, and in closed form for odd `M` | C | **An identity between counts only.** The reading of its deficit as the sawtooth `1 - psi((A-1)/2) - psi(A-1/2)` is no part of this statement, as the docstring says; that reading is A.8r, machine-checked in residue form |
+| A.8 | `ShellCounts.Cuu_add_CLL_add_CRR` (K), `total_closed`; statement `ShellCountTotalClosed` | `H` even ⇒ `C_uu + C_LL + C_RR = C_uu(M,H) + C_uu(M,2H)`, and in closed form for odd `M` | C | **An identity between counts only.** The reading of its deficit as the sawtooth `1 - psi((A-1)/2) - psi(A-1/2)` is no part of this statement, as the docstring says; that reading is A.8r in residue form, and A.8d gives it over `ℝ` |
 | A.8b | `ShellCounts.total_deficit_bound`; statement `ShellDeficitBound` | `H` even, `M` odd ⇒ `3H - 2M ≤ 2M·(C_uu + C_LL + C_RR) ≤ 3H + 2M` | C | Bounds the deficit; A.8r identifies it |
 | A.8w | `ShellCounts.Cuu_window`, `Cuu_window_two_mul` ([`ShellCounts.lean`](https://github.com/arsmagic/dyadic_shells/blob/1217cf9/formal/ShellCounts.lean)); statement `ShellWindow` | `M` odd ⇒ `H ≤ 2M·C_uu(M,H) + M < H + 2M` | C | No hypothesis on `H`; the upper bound is attained |
-| A.8r | `ShellCounts.total_sawtooth`; statement `ShellSawtooth` | `H` even, `M` odd ⇒ `2M·(C_uu + C_LL + C_RR) + 2M = 3H + r₁ + r₂`, with `r₁`, `r₂` the two differences bounded by A.8w at `H` and at `2H` | C | **The residue form, not the `ψ` form.** That `r₁`, `r₂` are the ceiling defects `ψ((A-1)/2)`, `ψ(A-1/2)` scaled by `2M` follows from divisibility and uniqueness of the residue, and is read off by hand; it is in no Lean statement |
+| A.8r | `ShellCounts.total_sawtooth`; statement `ShellSawtooth` | `H` even, `M` odd ⇒ `2M·(C_uu + C_LL + C_RR) + 2M = 3H + r₁ + r₂`, with `r₁`, `r₂` the two differences bounded by A.8w at `H` and at `2H` | C | **The residue form, not the `ψ` form.** That `r₁`, `r₂` are the ceiling defects `ψ((A-1)/2)`, `ψ(A-1/2)` scaled by `2M` follows from divisibility and uniqueness of the residue, and was read off by hand until 27 December and is now **A.8g** over `ℝ`; this row remains the `ℕ` residue form |
+| A.8f | `ShellSawtooth.psi`, `sawtooth`, `sawtooth_eq_ceils` ([`ShellSawtooth.lean`](https://github.com/arsmagic/dyadic_shells/blob/9b5e0e7/formal/ShellSawtooth.lean)) | for every `A : ℝ` ⇒ `sawtooth A = 3A/2 - ⌈(A-1)/2⌉ - ⌈A-1/2⌉`, where `psi x = ⌈x⌉ - x` | K | **No hypothesis on `A` at all**, so this covers `A < 1`, which A.8–A.8r never did. `Int.ceil` over `ℝ`: no `Int.fract`, no `ζ` |
+| A.8g | `ShellSawtooth.ceil_half_sub_one`, `ceil_sub_half` | `0 < M` and a window of the shape A.8w proves ⇒ `⌈(H/M - 1)/2⌉ = c` and `⌈H/M - 1/2⌉ = c` respectively | K | The windows of A.8w read through `Int.ceil_eq_iff` after multiplying by `2M`. Stated on an abstract `c` with the window as a hypothesis, so the two lemmas are independent of `C_uu` |
+| A.8d | `ShellSawtooth.sawtooth_eq_deficit` | `H` even, `M` odd ⇒ `sawtooth (H/M) = 3H/(2M) - (C_uu + C_LL + C_RR)` over `ℝ` | K | **The bridge, and the shared starting point of A.9, A.10 and the first moment.** Closes the hand step that A.8r's remark names. Not on the comparator surface yet, hence level K and not C |
+| A.8h | `ShellSawtooth.sawtooth_of_Ioo`, `sawtooth_of_Ioc` | `1/2 < A < 1` ⇒ `sawtooth A = 3A/2 - 1`; `0 < A ≤ 1/2` ⇒ `sawtooth A = 3A/2` | K | The values below `A = 1`, which the first-moment reduction needs because the cut-off is at `√(2H)` and not `√H` |
 
 Non-vacuity by evaluation: `C_uu(3,16) = 3`, `C_RR(3,16) = 2`, `C_uu(5,64) = 6`, `C_RR(5,64) = 7`,
 `C_uu(7,256) = 18`, and the total at `M = 9`, `H = 256` is 42, each matching the closed form. For A.8r, both

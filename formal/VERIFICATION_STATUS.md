@@ -34,15 +34,20 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    section 2a of `THEOREM_REGISTRY.md`; eight of the note's eleven numbered statements are machine-checked,
    two (A.9 and A.10) are proved by hand, and A.11 was withdrawn; none is open.
 
-   *Verification record for state 3.* Verified at `6bff0d9` (PR #35, 27 December 2026), Lean v4.33.1,
+   *Verification record for state 3.* Verified at `9b5e0e7` (merge of `formal/shell-sawtooth-bridge`, 27 December 2026), Lean v4.33.1,
    Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. That is the last commit which changed Lean sources
    or the comparator; documentation-only commits after it do not change state 3, and the next code merge
-   requires a new record. In-repo axiom audit: **86 declarations, all axioms permitted** (`propext`,
+   requires a new record. In-repo axiom audit: **94 declarations, all axioms permitted** (`propext`,
    `Classical.choice`, `Quot.sound` subsets only); no `sorryAx`, `ofReduceBool` or `native_decide`. Second-kernel
    comparator: **18 theorem names** in `comparator.json`, matched by eighteen `sorry` statements in
-   `Challenge.lean` and eighteen proofs in `Solution.lean`. CI at `6bff0d9` itself (push to `main`): Lean formal
-   verification run `52133193927`, second-kernel comparator run `52133193821` (`lean4export` + `nanoda`, run
-   under `landrun`), No-LaTeX-sources run `52133193830` — all three successful.
+   `Challenge.lean` and eighteen proofs in `Solution.lean` — unchanged by this merge, which added
+   proofs but not statement-surface claims; wiring the eight new declarations onto the surface is a
+   separate pass. CI at `9b5e0e7` itself (push to `main`): Lean formal verification run
+   `52162624766`, second-kernel comparator run `52162624821` (`lean4export` + `nanoda`, run under
+   `landrun`), No-LaTeX-sources run `52162624799` — all three successful. This merge was made
+   locally with `--no-ff` rather than through a GitHub pull request, so it has push-triggered runs
+   only; earlier rows in the trail below also cite pull-request builds. The code and the kernel are
+   the same either way.
 
    *How `main` got here.* Every commit below was pushed to `main` and carries three successful
    push-triggered runs (Lean formal verification / second-kernel comparator / No-LaTeX-sources).
@@ -56,6 +61,7 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    | `99f18ec` | #33, 26 Dec | 83 | 16 | `51993891551` / `51993891696` / `51993891737` |
    | `1217cf9` | #34, 27 Dec | 86 | 18 | `52121302788` / `52121302919` / `52121302858` |
    | `6bff0d9` | #35, 27 Dec | 86 | 18 | `52133193927` / `52133193821` / `52133193830` |
+   | `9b5e0e7` | sawtooth bridge, 27 Dec | 94 | 18 | `52162624766` / `52162624821` / `52162624799` |
 
    *Corrections to this record, 27 December 2026.* The local full build of 8744 jobs was
    performed at `2360671`; **no local full build has been run at `6bff0d9`**, where the evidence
@@ -68,9 +74,12 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    collected every backtick-prefixed identifier inside the array, and the array contains comment
    lines that mention declarations in backticks — four such names, added with PR #28 — so every
    figure from `9caf917` onward came out four too high. The true series is 32, 57, 74, 76, 82, 82,
-   83, 86, 86 at `58b7953`, `f4402e5`, `9caf917`, `589db28`, `2360671`, `58bda4c`, `99f18ec`,
-   `1217cf9`, `6bff0d9`. **Any recount of this figure must skip comment lines**, or better, be
-   read off the audit's own `logInfo` line in a CI log rather than reconstructed from source.
+   83, 86, 86, 94 at `58b7953`, `f4402e5`, `9caf917`, `589db28`, `2360671`, `58bda4c`, `99f18ec`,
+   `1217cf9`, `6bff0d9`, `9b5e0e7`. **Any recount of this figure must skip comment lines**, or
+   better, be read off the audit's own `logInfo` line rather than reconstructed from source: the
+   local full build at `9b5e0e7` printed `Audited 94 declarations; all axioms are permitted`, and
+   that line is the figure's source of truth. The `ShellSawtooth` comment added with this merge
+   carries no backticked identifiers, and says why.
 
    Graphify is skipped on a billing cap and is not a verification check. The audited declarations are listed in `DyadicShells/AxiomAudit.lean`; the
    statement-fidelity differences for the Target A rows are held in an internal working note, available on
