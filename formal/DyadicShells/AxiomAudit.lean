@@ -20,6 +20,7 @@ import FidelityGaps
 import TwoAdicCoordinate
 import ShellRange
 import ShellCounts
+import ShellSawtooth
 
 /-!
 # Axiom audit (Target 1)
@@ -212,7 +213,22 @@ run_cmd do
     -- forces; these identify the deficit rather than only bounding it.
     `DyadicShells.ShellCounts.Cuu_window,
     `DyadicShells.ShellCounts.Cuu_window_two_mul,
-    `DyadicShells.ShellCounts.total_sawtooth
+    `DyadicShells.ShellCounts.total_sawtooth,
+    -- Target A: the sawtooth in real form, and the bridge from the N-counts to
+    -- it. sawtooth_eq_deficit is the shared starting point of A.9, A.10 and the
+    -- first moment; the two ceil lemmas are the windows of A.8w read through
+    -- Int.ceil_eq_iff; the two sawtooth_of lemmas evaluate f below A = 1, which
+    -- the first-moment reduction needs. No backticks in this comment: the
+    -- declaration count in VERIFICATION_STATUS.md is read off backtick-prefixed
+    -- names, and a backticked identifier in a comment inflates it.
+    `DyadicShells.ShellSawtooth.psi,
+    `DyadicShells.ShellSawtooth.sawtooth,
+    `DyadicShells.ShellSawtooth.sawtooth_eq_ceils,
+    `DyadicShells.ShellSawtooth.ceil_half_sub_one,
+    `DyadicShells.ShellSawtooth.ceil_sub_half,
+    `DyadicShells.ShellSawtooth.sawtooth_eq_deficit,
+    `DyadicShells.ShellSawtooth.sawtooth_of_Ioo,
+    `DyadicShells.ShellSawtooth.sawtooth_of_Ioc
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do

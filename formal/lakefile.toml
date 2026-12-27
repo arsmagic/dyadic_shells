@@ -1,6 +1,6 @@
 name = "DyadicShells"
 version = "0.1.0"
-defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime", "FidelityGaps", "TwoAdicCoordinate", "ShellRange", "ShellCounts"]
+defaultTargets = ["DyadicShells", "MainResults", "Challenge", "Solution", "PaperIndex", "ClosedForms", "HyperbolicSieve", "SparseBias", "SparseBiasAsymp", "SparseFamily", "SquareCount", "DensityLimits", "MultiplierPrime", "FidelityGaps", "TwoAdicCoordinate", "ShellRange", "ShellCounts", "ShellSawtooth"]
 
 [[lean_lib]]
 name = "DyadicShells"
@@ -81,3 +81,9 @@ name = "ShellRange"
 # u -> H - u on the odd offsets. Even H only; M unrestricted.
 [[lean_lib]]
 name = "ShellCounts"
+
+# Target A: the sawtooth in real form, and the bridge from the N-counts of
+# ShellCounts to it (the shared starting point of A.9, A.10 and B(k)).
+# Int.ceil arithmetic over R only: no Int.fract, no zeta, no integrals.
+[[lean_lib]]
+name = "ShellSawtooth"
