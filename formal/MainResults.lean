@@ -215,4 +215,24 @@ def ShellDeficitBound : Prop :=
     2 * M * (CountUU M H + CountLL M H + CountRR M H) ≤ 3 * H + 2 * M ∧
     3 * H ≤ 2 * M * (CountUU M H + CountLL M H + CountRR M H) + 2 * M
 
+/-- **Window, one form.** For odd `M`, the quantity `2M·C_uu + M` lies in the
+window `[H, H + 2M)`. Since `2M·C_uu` is divisible by `2M`, this forces the
+difference `2M·C_uu + M − H` to be the unique residue of `M − H` modulo `2M`.
+`H` carries no hypothesis, and the upper bound is sharp. -/
+def ShellWindow : Prop :=
+  ∀ H M : ℕ, Odd M →
+    H ≤ 2 * M * CountUU M H + M ∧ 2 * M * CountUU M H + M < H + 2 * M
+
+/-- **Sawtooth, exactly.** Cleared of denominators, the three same-form counts
+satisfy `2M·(C_uu + C_LL + C_RR) + 2M = 3H + r₁ + r₂`, where `r₁` and `r₂` are
+the two differences bounded by `ShellWindow` at `H` and at `2H`. They are the
+note's two ceiling defects, each scaled by `2M`, so the deficit against the limit
+model's `3H/(2M)` is exactly `2M − r₁ − r₂`. `ShellDeficitBound` bounds that
+deficit; this identifies it. -/
+def ShellSawtooth : Prop :=
+  ∀ H M : ℕ, Even H → Odd M →
+    2 * M * (CountUU M H + CountLL M H + CountRR M H) + 2 * M
+      = 3 * H + (2 * M * CountUU M H + M - H)
+        + (2 * M * CountUU M (2 * H) + M - 2 * H)
+
 end DyadicShellsStatements

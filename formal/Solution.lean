@@ -88,3 +88,11 @@ theorem DyadicShellsStatements.shellCountTotalClosed :
 theorem DyadicShellsStatements.shellDeficitBound :
     DyadicShellsStatements.ShellDeficitBound :=
   fun _ _ hH hM => DyadicShells.ShellCounts.total_deficit_bound hH hM
+
+theorem DyadicShellsStatements.shellWindow :
+    DyadicShellsStatements.ShellWindow :=
+  fun _ _ hM => DyadicShells.ShellCounts.Cuu_window hM
+
+theorem DyadicShellsStatements.shellSawtooth :
+    DyadicShellsStatements.ShellSawtooth :=
+  fun _ _ hH hM => DyadicShells.ShellCounts.total_sawtooth hH hM
