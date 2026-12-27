@@ -32,18 +32,38 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    [`ABC_COVERAGE_AUDIT.md`](./ABC_COVERAGE_AUDIT.md): of 32 numbered statements, one is partially covered and
    none fully. The Target A statements, their Lean declarations and their assurance levels are listed in
    section 2a of `THEOREM_REGISTRY.md`; eight of the note's eleven numbered statements are machine-checked,
-   two are proved by hand and one is open.
+   two (A.9 and A.10) are proved by hand, and A.11 was withdrawn; none is open.
 
-   *Verification record for state 3.* Current `main`: `2360671` (PR #31, 26 December 2026), Lean v4.33.1,
-   Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Local full build of all default targets: completed
-   successfully, 8744 jobs. In-repo axiom audit: **82 declarations, all axioms permitted** (`propext`,
+   *Verification record for state 3.* Verified at `6bff0d9` (PR #35, 27 December 2026), Lean v4.33.1,
+   Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. That is the last commit which changed Lean sources
+   or the comparator; documentation-only commits after it do not change state 3, and the next code merge
+   requires a new record. In-repo axiom audit: **90 declarations, all axioms permitted** (`propext`,
    `Classical.choice`, `Quot.sound` subsets only); no `sorryAx`, `ofReduceBool` or `native_decide`. Second-kernel
-   comparator: **15 theorem names** in `comparator.json`, matched by fifteen `sorry` statements in
-   `Challenge.lean` and fifteen proofs in `Solution.lean`. CI at `2360671` itself (push to `main`): Lean formal
-   verification run `51980178484`, second-kernel comparator run `51980178630` (`lean4export` + `nanoda`, run
-   under `landrun`), No-LaTeX-sources run `51980178627` — all three successful. The same three checks, plus
-   the pull-request builds, were green on the head of PR #31 (runs `51978980916` and `51978980964`); Graphify
-   is skipped on a billing cap and is not a verification check. The audited declarations are listed in `DyadicShells/AxiomAudit.lean`; the
+   comparator: **18 theorem names** in `comparator.json`, matched by eighteen `sorry` statements in
+   `Challenge.lean` and eighteen proofs in `Solution.lean`. CI at `6bff0d9` itself (push to `main`): Lean formal
+   verification run `52133193927`, second-kernel comparator run `52133193821` (`lean4export` + `nanoda`, run
+   under `landrun`), No-LaTeX-sources run `52133193830` — all three successful.
+
+   *How `main` got here.* Every commit below was pushed to `main` and carries three successful
+   push-triggered runs (Lean formal verification / second-kernel comparator / No-LaTeX-sources).
+   The declaration count is `wanted.size` as reported by `DyadicShells/AxiomAudit.lean`'s own
+   `logInfo` line, which is the figure used throughout this file.
+
+   | commit | PR | audited declarations | comparator names | run ids |
+   |---|---|---|---|---|
+   | `2360671` | #31, 26 Dec | 86 | 15 | `51980178484` / `51980178630` / `51980178627` |
+   | `58bda4c` | #32, 26 Dec | 86 | 15 | `51985450403` / `51985450476` / `51985450387` |
+   | `99f18ec` | #33, 26 Dec | 87 | 16 | `51993891551` / `51993891696` / `51993891737` |
+   | `1217cf9` | #34, 27 Dec | 90 | 18 | `52121302788` / `52121302919` / `52121302858` |
+   | `6bff0d9` | #35, 27 Dec | 90 | 18 | `52133193927` / `52133193821` / `52133193830` |
+
+   *Corrections to this record, 27 December 2026.* An earlier version gave **82** audited
+   declarations at `2360671`; the audit reports 86 there, and 82 was a transcription error. The
+   local full build of 8744 jobs was performed at `2360671`; **no local full build has been run at
+   `6bff0d9`**, where the evidence for state 3 is the CI runs above. The pull-request builds green
+   on the head of PR #31 were runs `51978980916` and `51978980964`.
+
+   Graphify is skipped on a billing cap and is not a verification check. The audited declarations are listed in `DyadicShells/AxiomAudit.lean`; the
    statement-fidelity differences for the Target A rows are held in an internal working note, available on
    request, and summarised in the *Remark* column of `THEOREM_REGISTRY.md`.
 
