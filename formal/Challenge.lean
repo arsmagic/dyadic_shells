@@ -85,3 +85,13 @@ theorem DyadicShellsStatements.shellCountTotalClosed :
 theorem DyadicShellsStatements.shellDeficitBound :
     DyadicShellsStatements.ShellDeficitBound := by
   sorry
+
+/-- Target A: the window that forces the first ceiling defect. -/
+theorem DyadicShellsStatements.shellWindow :
+    DyadicShellsStatements.ShellWindow := by
+  sorry
+
+/-- Target A: the deficit is exactly the two ceiling defects. -/
+theorem DyadicShellsStatements.shellSawtooth :
+    DyadicShellsStatements.ShellSawtooth := by
+  sorry

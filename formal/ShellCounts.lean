@@ -305,4 +305,77 @@ theorem total_deficit_bound {H M : ℕ} (hH : Even H) (hM : Odd M) :
   have eb : M * (b + 1) = M * b + M := by ring
   rcases ka with ka | ka <;> rcases kb with kb | kb <;> rw [key, ka, kb] <;> omega
 
+/-! ### A.8r: the deficit is exactly the two ceiling defects -/
+
+/-- **A.8r, one form.** For odd `M`, the quantity `2M·C_uu + M` lies in the window
+`[H, H + 2M)`. Since `2M·C_uu` is divisible by `2M`, the difference
+`2M·C_uu + M − H` is then the unique residue of `M − H` modulo `2M`, which is the
+note's first ceiling defect `ψ((A−1)/2)` scaled by `2M`. `H` carries no
+hypothesis; the upper bound is sharp. -/
+theorem Cuu_window {H M : ℕ} (hM : Odd M) :
+    H ≤ 2 * M * Cuu M H + M ∧ 2 * M * Cuu M H + M < H + 2 * M := by
+  have hM1 : M % 2 = 1 := Nat.odd_iff.mp hM
+  have hM0 : 0 < M := by omega
+  rw [Cuu_closed hM]
+  rcases Nat.eq_zero_or_pos H with rfl | hH
+  · simp
+    omega
+  obtain ⟨q, s, hs, h1, hqe⟩ :
+      ∃ q s : ℕ, s < M ∧ M * q + s = H - 1 ∧ (H - 1) / M = q :=
+    ⟨(H - 1) / M, (H - 1) % M, Nat.mod_lt (H - 1) hM0,
+      Nat.div_add_mod (H - 1) M, rfl⟩
+  rw [hqe]
+  clear hqe
+  have c1 : 2 * M * ((q + 1) / 2) = M * q + M ∨ 2 * M * ((q + 1) / 2) = M * q := by
+    have hk : 2 * ((q + 1) / 2) = q + 1 ∨ 2 * ((q + 1) / 2) = q := by
+      rcases Nat.even_or_odd q with hp | hp
+      · right
+        obtain ⟨j, rfl⟩ := hp
+        omega
+      · left
+        obtain ⟨j, rfl⟩ := hp
+        omega
+    have hre : 2 * M * ((q + 1) / 2) = M * (2 * ((q + 1) / 2)) := by ring
+    rcases hk with k | k
+    · left
+      rw [hre, k]
+      ring
+    · right
+      rw [hre, k]
+  obtain ⟨P, hP⟩ : ∃ P : ℕ, M * q = P := ⟨M * q, rfl⟩
+  rw [hP] at h1
+  rcases c1 with c1 | c1
+  · rw [c1, hP]
+    clear hP c1
+    omega
+  · rw [c1, hP]
+    clear hP c1
+    omega
+
+/-- The same window at `2H`, which supplies the second ceiling defect. -/
+theorem Cuu_window_two_mul {H M : ℕ} (hM : Odd M) :
+    2 * H ≤ 2 * M * Cuu M (2 * H) + M ∧
+      2 * M * Cuu M (2 * H) + M < 2 * H + 2 * M :=
+  Cuu_window (H := 2 * H) hM
+
+/-- **A.8r.** Cleared of denominators, the three same-form counts satisfy
+
+    2M · (C_uu + C_LL + C_RR) + 2M = 3H + r₁ + r₂,
+
+where `r₁ = 2M·C_uu(M,H) + M − H` and `r₂ = 2M·C_uu(M,2H) + M − 2H` lie in
+`[0, 2M)` by `Cuu_window`. These are the note's two ceiling defects
+`ψ((A−1)/2)` and `ψ(A−1/2)`, each scaled by `2M`, so the deficit against the
+limit model's `3H/(2M)` is exactly `2M − r₁ − r₂`, i.e. `2M·f(A)`. Unlike
+`total_deficit_bound`, which only bounds the deficit, this identifies it. -/
+theorem total_sawtooth {H M : ℕ} (hH : Even H) (hM : Odd M) :
+    2 * M * (Cuu M H + CLL M H + CRR M H) + 2 * M
+      = 3 * H + (2 * M * Cuu M H + M - H) + (2 * M * Cuu M (2 * H) + M - 2 * H) := by
+  have hsplit := Cuu_add_CLL_add_CRR (H := H) (M := M) hH
+  have hw1 := Cuu_window (H := H) (M := M) hM
+  have hw2 := Cuu_window_two_mul (H := H) (M := M) hM
+  have hdist : 2 * M * (Cuu M H + Cuu M (2 * H))
+      = 2 * M * Cuu M H + 2 * M * Cuu M (2 * H) := by ring
+  rw [hsplit]
+  omega
+
 end DyadicShells.ShellCounts

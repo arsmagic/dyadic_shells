@@ -207,7 +207,12 @@ run_cmd do
     `DyadicShells.ShellCounts.total_closed,
     -- Target A: the deficit against the limit model, cleared of denominators,
     -- is bounded by 2M; this is the note's |f| <= 2.
-    `DyadicShells.ShellCounts.total_deficit_bound
+    `DyadicShells.ShellCounts.total_deficit_bound,
+    -- Target A: the window at H and at 2H, and the exact sawtooth identity it
+    -- forces; these identify the deficit rather than only bounding it.
+    `DyadicShells.ShellCounts.Cuu_window,
+    `DyadicShells.ShellCounts.Cuu_window_two_mul,
+    `DyadicShells.ShellCounts.total_sawtooth
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do
