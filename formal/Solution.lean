@@ -19,6 +19,7 @@ import ClosedForms
 import HyperbolicSieve
 import ShellRange
 import ShellCounts
+import ShellSawtooth
 
 theorem DyadicShellsStatements.prop31 : DyadicShellsStatements.Prop31 :=
   fun p q a b A t hp hq ha hb hab hbb hA ht =>
@@ -96,3 +97,7 @@ theorem DyadicShellsStatements.shellWindow :
 theorem DyadicShellsStatements.shellSawtooth :
     DyadicShellsStatements.ShellSawtooth :=
   fun _ _ hH hM => DyadicShells.ShellCounts.total_sawtooth hH hM
+
+theorem DyadicShellsStatements.shellSawtoothReal :
+    DyadicShellsStatements.ShellSawtoothReal :=
+  fun _ _ hH hM => DyadicShells.ShellSawtooth.sawtooth_eq_deficit hH hM

@@ -235,4 +235,20 @@ def ShellSawtooth : Prop :=
       = 3 * H + (2 * M * CountUU M H + M - H)
         + (2 * M * CountUU M (2 * H) + M - 2 * H)
 
+/-- Copy of `DyadicShells.ShellSawtooth.psi`: the ceiling defect. -/
+noncomputable def Psi (x : ℝ) : ℝ := (⌈x⌉ : ℝ) - x
+
+/-- Copy of `DyadicShells.ShellSawtooth.sawtooth`: the sawtooth of Target A. -/
+noncomputable def Sawtooth (A : ℝ) : ℝ := 1 - Psi ((A - 1) / 2) - Psi (A - 1 / 2)
+
+/-- **The sawtooth bridge, over the reals.** For even `H` and odd `M`, the real
+sawtooth at `A = H/M` is exactly the deficit of the three same-form counts
+against the limit model's `3A/2`. Where `ShellSawtooth` states this in `ℕ` as an
+identity between residues, this states it in `ℝ` with the ceiling defects
+themselves, which is the form the analytic arguments start from. -/
+def ShellSawtoothReal : Prop :=
+  ∀ H M : ℕ, Even H → Odd M →
+    Sawtooth ((H : ℝ) / (M : ℝ))
+      = 3 * (H : ℝ) / (2 * (M : ℝ)) - ((CountUU M H + CountLL M H + CountRR M H : ℕ) : ℝ)
+
 end DyadicShellsStatements

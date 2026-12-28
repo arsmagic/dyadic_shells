@@ -19,7 +19,8 @@
     "DyadicShellsStatements.shellCountTotalClosed",
     "DyadicShellsStatements.shellDeficitBound",
     "DyadicShellsStatements.shellWindow",
-    "DyadicShellsStatements.shellSawtooth"
+    "DyadicShellsStatements.shellSawtooth",
+    "DyadicShellsStatements.shellSawtoothReal"
   ],
   "definition_names": [],
   "permitted_axioms": [
