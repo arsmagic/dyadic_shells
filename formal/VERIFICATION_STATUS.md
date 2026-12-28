@@ -44,8 +44,14 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    names** in `comparator.json`, matched by twenty-one `sorry` statements in `Challenge.lean` and
    twenty-one proofs in `Solution.lean`. Local full build at `a8fc91a`: all default targets built,
    **8746 jobs**, no errors; the audit printed `Audited 101 declarations; all axioms are permitted`.
-   The push-triggered continuous-integration runs are recorded in the trail table below once this
-   commit is pushed; until then the evidence for state 4 is the local build alone.
+   CI for state 4 ran on `227d08f`, the documentation commit pushed alongside it, whose Lean sources
+   and `comparator.json` are **identical** to `a8fc91a` (`git diff a8fc91a 227d08f` over `*.lean`,
+   `comparator.json` and `lakefile.toml` is empty; the two differ only in five documentation files):
+   Lean formal verification run `52359134483`, second-kernel comparator run `52359134427`
+   (`lean4export` + `nanoda`, run under `landrun`), No-LaTeX-sources run `52359134651` — all three
+   successful. GitHub Actions attaches a push-triggered run to the head commit of the push, so the
+   state-4 commit itself carries no check runs; this is the same arrangement already recorded for
+   `f8d0ebc` and `f82eaec`.
 
    *What state 4 adds.* `SawtoothAbsLe` puts `|f| ≤ 3/4` on the comparator surface. That bound is the
    trivial bound every analytic argument over this sawtooth uses below the polylogarithmic cut, and it
@@ -89,6 +95,7 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    | `6bff0d9` | #35, 27 Dec | 86 | 18 | `52133193927` / `52133193821` / `52133193830` |
    | `9b5e0e7` | sawtooth bridge, 27 Dec | 94 | 18 | `52162624766` / `52162624821` / `52162624799` |
    | `f8d0ebc` | statement surface, 28 Dec | 94 | 19 | `52198249773` / `52198249745` / `52198249784` |
+   | `a8fc91a` | sharp bound; values below `A = 1` on the surface, 28 Dec | 101 | 21 | `52359134483` / `52359134427` / `52359134651` (on `227d08f`, identical Lean sources) |
 
    *Local full builds.* At `a8fc91a`: all default targets built, **8746 jobs**, no errors; the audit
    printed `Audited 101 declarations; all axioms are permitted`, and `Challenge.lean` reported its
