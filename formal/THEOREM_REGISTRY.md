@@ -81,11 +81,12 @@ whose module arrived later and which link at
 | A.8 | `ShellCounts.Cuu_add_CLL_add_CRR` (K), `total_closed`; statement `ShellCountTotalClosed` | `H` even ⇒ `C_uu + C_LL + C_RR = C_uu(M,H) + C_uu(M,2H)`, and in closed form for odd `M` | C | **An identity between counts only.** The reading of its deficit as the sawtooth `1 - psi((A-1)/2) - psi(A-1/2)` is no part of this statement, as the docstring says; that reading is A.8r in residue form, and A.8d gives it over `ℝ` |
 | A.8b | `ShellCounts.total_deficit_bound`; statement `ShellDeficitBound` | `H` even, `M` odd ⇒ `3H - 2M ≤ 2M·(C_uu + C_LL + C_RR) ≤ 3H + 2M` | C | Bounds the deficit; A.8r identifies it |
 | A.8w | `ShellCounts.Cuu_window`, `Cuu_window_two_mul` ([`ShellCounts.lean`](https://github.com/arsmagic/dyadic_shells/blob/1217cf9/formal/ShellCounts.lean)); statement `ShellWindow` | `M` odd ⇒ `H ≤ 2M·C_uu(M,H) + M < H + 2M` | C | No hypothesis on `H`; the upper bound is attained |
-| A.8r | `ShellCounts.total_sawtooth`; statement `ShellSawtooth` | `H` even, `M` odd ⇒ `2M·(C_uu + C_LL + C_RR) + 2M = 3H + r₁ + r₂`, with `r₁`, `r₂` the two differences bounded by A.8w at `H` and at `2H` | C | **The residue form, not the `ψ` form.** That `r₁`, `r₂` are the ceiling defects `ψ((A-1)/2)`, `ψ(A-1/2)` scaled by `2M` follows from divisibility and uniqueness of the residue, and was read off by hand until 27 December and is now **A.8g** over `ℝ`; this row remains the `ℕ` residue form |
+| A.8r | `ShellCounts.total_sawtooth`; statement `ShellSawtooth` | `H` even, `M` odd ⇒ `2M·(C_uu + C_LL + C_RR) + 2M = 3H + r₁ + r₂`, with `r₁`, `r₂` the two differences bounded by A.8w at `H` and at `2H` | C | **The residue form, not the `ψ` form.** That `r₁`, `r₂` are the ceiling defects `ψ((A-1)/2)`, `ψ(A-1/2)` scaled by `2M` follows from divisibility and uniqueness of the residue, and was read off by hand until 27 December and is now **A.8d** over `ℝ`; this row remains the `ℕ` residue form |
 | A.8f | `ShellSawtooth.psi`, `sawtooth`, `sawtooth_eq_ceils` ([`ShellSawtooth.lean`](https://github.com/arsmagic/dyadic_shells/blob/9b5e0e7/formal/ShellSawtooth.lean)) | for every `A : ℝ` ⇒ `sawtooth A = 3A/2 - ⌈(A-1)/2⌉ - ⌈A-1/2⌉`, where `psi x = ⌈x⌉ - x` | C | **No hypothesis on `A` at all**, so this covers `A < 1`, which A.8–A.8r never did. `Int.ceil` over `ℝ`: no `Int.fract`, no `ζ` |
 | A.8g | `ShellSawtooth.ceil_half_sub_one`, `ceil_sub_half` | `0 < M` and a window of the shape A.8w proves ⇒ `⌈(H/M - 1)/2⌉ = c` and `⌈H/M - 1/2⌉ = c` respectively | C | The windows of A.8w read through `Int.ceil_eq_iff` after multiplying by `2M`. Stated on an abstract `c` with the window as a hypothesis, so the two lemmas are independent of `C_uu` |
 | A.8d | `ShellSawtooth.sawtooth_eq_deficit`; statement `ShellSawtoothReal` | `H` even, `M` odd ⇒ `sawtooth (H/M) = 3H/(2M) - (C_uu + C_LL + C_RR)` over `ℝ` | C | **The bridge, and the shared starting point of A.9, A.10 and the first moment.** Closes the hand step that A.8r's remark names. **The first real-valued statement on the comparator surface**: the other eighteen live in `ℕ` and `ZMod`, so the second kernel had not previously been handed `Real`, `Int.ceil` or the completion tower. It accepted them (`f8d0ebc`, comparator run `52198249745`) |
-| A.8h | `ShellSawtooth.sawtooth_of_Ioo`, `sawtooth_of_Ioc` | `1/2 < A < 1` ⇒ `sawtooth A = 3A/2 - 1`; `0 < A ≤ 1/2` ⇒ `sawtooth A = 3A/2` | K | The values below `A = 1`, which the first-moment reduction needs because the cut-off is at `√(2H)` and not `√H`. **Level K, not C:** these two are not used by A.8d and are on no statement surface, so the second kernel does not see them |
+| A.8h | `ShellSawtooth.sawtooth_of_Ioo`, `sawtooth_of_Ioc` | `1/2 < A < 1` ⇒ `sawtooth A = 3A/2 - 1`; `0 < A ≤ 1/2` ⇒ `sawtooth A = 3A/2` | C | The values below `A = 1`, which the first-moment reduction needs because the cut-off is at `√(2H)` and not `√H`. **Raised from K to C at `a8fc91a`**, where the statement `SawtoothBelowOne` put both branches on the comparator surface; until then they were used by no comparator statement and the second kernel did not see them |
+| A.8s | `ShellSawtooth.sawtooth_abs_le`, `sawtooth_five_halves`, and the reduction they rest on: `psi_add_int`, `psi_nonneg`, `psi_lt_one`, `sawtooth_shift`, `abs_one_sub_sub_psi_le`; statement `SawtoothAbsLe` | `\|sawtooth A\| ≤ 3/4` for every real `A`, with `sawtooth (5/2) = 3/4` as the witness above | C | **The sharp bound, and the trivial bound every analytic argument over this sawtooth uses below the polylogarithmic cut.** It was prose only until `a8fc91a`. The proof avoids periodicity, which is expensive to formalise: writing `t` for the first ceiling defect, the second argument differs from `1/2 - 2t` by the integer `2⌈(A-1)/2⌉`, so the sawtooth is a function of `t` alone and the bound follows from three linear pieces of slope `-3`. Minimal period 2, the discontinuity set and the jump sign remain prose |
 
 Non-vacuity by evaluation: `C_uu(3,16) = 3`, `C_RR(3,16) = 2`, `C_uu(5,64) = 6`, `C_RR(5,64) = 7`,
 `C_uu(7,256) = 18`, and the total at `M = 9`, `H = 256` is 42, each matching the closed form. For A.8r, both
@@ -94,10 +95,15 @@ with `(r₁,r₂)` equal to `(5,1)`, `(1,7)` and `(21,9)` — the residues are n
 the identity is not satisfied trivially. Outside Lean the identity was checked on 299850 pairs `(H, M)` and the
 window on 499800, with no violation.
 
-Not formalised from that note, as of `1217cf9`: the evaluation of the sawtooth integral
-(`I_0 = sqrt 2 - 5/2 - zeta(1/2)/sqrt 2`), proved by hand — the pinned Mathlib carries no integral
-representation of `riemannZeta`, and none of its series representations reaches `s = 1/2`; and the asymptotic
-that uses it, which is open. Every statement of the note that needs no real analysis is machine-checked.
+Not formalised from that note, as of `a8fc91a`: the evaluation of the sawtooth integrals
+(`I_0`, `J_0` and the log-weighted `I_1`) and **the asymptotics that use them — the first-moment bias, the
+same-form second-moment deficit and the higher-power constant — all of which are proved by hand and none of
+which is open.** An earlier wording of this paragraph called the asymptotic open; that has been false since
+27 December 2026. The blocker to formalising any of it is the pinned Mathlib, which carries no integral
+representation of `riemannZeta`, no Dirichlet eta, no series representation reaching `s = 1/2`, and no
+development of fractional-part integrals; particular real integral lemmas could be formalised without the
+general continuation, so the obstruction is scale, not principle. Every statement of the note that needs no
+real analysis is machine-checked.
 
 ## 3. How to re-verify
 

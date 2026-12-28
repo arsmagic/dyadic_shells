@@ -25,16 +25,36 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    `9a5d0bd`) — Research Response IV-B, Propositions 2 and 3 at finite level. `ShellRange.lean` and
    `ShellCounts.lean` (`1a33d3d`, `dee1826`, `264354a`, `971a1d2`, `b8dc8b0`, `7ab1d79`) — the shell range,
    exclusivity, the two counting identities and the closed forms of the abc / Target A line. In total, since
-   `58b7953`, `main` has gained **+1260 / −18 lines of Lean across eleven files, five of them new**, in nine
+   `58b7953`, `main` has gained **+1377 / −20 lines of Lean across twelve files, six of them new**, in eleven
    non-merge commits (`AxiomAuditExtra.lean` entered through a merge commit rather than its own diff). The new
-   files are `FidelityGaps.lean`, `AxiomAuditExtra.lean`, `TwoAdicCoordinate.lean`, `ShellRange.lean` and
-   `ShellCounts.lean`. Coverage of the abc preprint v1.3.1 is audited in
+   files are `FidelityGaps.lean`, `AxiomAuditExtra.lean`, `TwoAdicCoordinate.lean`, `ShellRange.lean`,
+   `ShellCounts.lean` and `ShellSawtooth.lean`. Coverage of the abc preprint v1.3.1 is audited in
    [`ABC_COVERAGE_AUDIT.md`](./ABC_COVERAGE_AUDIT.md): of 32 numbered statements, one is partially covered and
    none fully. The Target A statements, their Lean declarations and their assurance levels are listed in
-   section 2a of `THEOREM_REGISTRY.md`; eight of the note's eleven numbered statements are machine-checked,
-   two (A.9 and A.10) are proved by hand, and A.11 was withdrawn; none is open.
+   section 2a of `THEOREM_REGISTRY.md`, which now carries more rows than the note has numbered statements
+   (A.8d, A.8f, A.8g, A.8h, A.8s). Of the note's own statements, those needing no real analysis are
+   machine-checked; **three are proved by hand — A.9, A.10 and the first-moment bias** — A.11 was withdrawn,
+   and none is open. The higher-power constant, proved by dominated convergence after this note was written,
+   is hand-proved as well.
 
-   *Verification record for state 3.* Verified at `f8d0ebc` (merge of `formal/sawtooth-statement-surface`, 28 December 2026), Lean v4.33.1,
+   *Verification record for state 4.* Verified at `a8fc91a` (the sharp bound on the sawtooth and the
+   values below `A = 1` on the statement surface, 28 December 2026), Lean v4.33.1, Mathlib
+   `0df444a360eaa60ab8c11dca51a86af692955474`. In-repo axiom audit: **101 declarations, all axioms
+   permitted**; no `sorryAx`, `ofReduceBool` or `native_decide`. Second-kernel comparator: **21 theorem
+   names** in `comparator.json`, matched by twenty-one `sorry` statements in `Challenge.lean` and
+   twenty-one proofs in `Solution.lean`. Local full build at `a8fc91a`: all default targets built,
+   **8746 jobs**, no errors; the audit printed `Audited 101 declarations; all axioms are permitted`.
+   The push-triggered continuous-integration runs are recorded in the trail table below once this
+   commit is pushed; until then the evidence for state 4 is the local build alone.
+
+   *What state 4 adds.* `SawtoothAbsLe` puts `|f| ≤ 3/4` on the comparator surface. That bound is the
+   trivial bound every analytic argument over this sawtooth uses below the polylogarithmic cut, and it
+   had been prose only, so the kernel did not see one of the inputs those arguments rest on.
+   `SawtoothBelowOne` puts both branches of the values below `A = 1` there too, which raises the whole
+   first-moment chain from level K to level C: its cut-off is at `√(2H)`, not `√H`, so the reduction
+   reaches `A = 1/2` and depends on exactly those two lemmas.
+
+   *Verification record for state 3 (superseded by state 4).* Verified at `f8d0ebc` (merge of `formal/sawtooth-statement-surface`, 28 December 2026), Lean v4.33.1,
    Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. That is the last commit which changed Lean sources
    or the comparator; documentation-only commits after it do not change state 3, and the next code merge
    requires a new record. In-repo axiom audit: **94 declarations, all axioms permitted** (`propext`,
@@ -70,10 +90,11 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    | `9b5e0e7` | sawtooth bridge, 27 Dec | 94 | 18 | `52162624766` / `52162624821` / `52162624799` |
    | `f8d0ebc` | statement surface, 28 Dec | 94 | 19 | `52198249773` / `52198249745` / `52198249784` |
 
-   *Local full build.* Run at `f82eaec`, whose Lean sources and `comparator.json` are identical to
-   `f8d0ebc`: all default targets built, **8746 jobs**, no errors; the audit printed
-   `Audited 94 declarations; all axioms are permitted`, and `Challenge.lean` reported its nineteen
-   expected `sorry` warnings and no others. The 8744-job figure recorded earlier was taken at
+   *Local full builds.* At `a8fc91a`: all default targets built, **8746 jobs**, no errors; the audit
+   printed `Audited 101 declarations; all axioms are permitted`, and `Challenge.lean` reported its
+   twenty-one expected `sorry` warnings and no others. At `f82eaec`, whose Lean sources and
+   `comparator.json` were identical to `f8d0ebc`: **8746 jobs**, `Audited 94 declarations`, nineteen
+   expected `sorry` warnings. The 8744-job figure recorded earlier was taken at
    `2360671` and is superseded. The pull-request builds green on the head of PR #31 were runs
    `51978980916` and `51978980964`; the two merges of 27–28 December have push-triggered runs only,
    as noted above.
@@ -84,8 +105,8 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    collected every backtick-prefixed identifier inside the array, and the array contains comment
    lines that mention declarations in backticks — four such names, added with PR #28 — so every
    figure from `9caf917` onward came out four too high. The true series is 32, 57, 74, 76, 82, 82,
-   83, 86, 86, 94 at `58b7953`, `f4402e5`, `9caf917`, `589db28`, `2360671`, `58bda4c`, `99f18ec`,
-   `1217cf9`, `6bff0d9`, `9b5e0e7`. **Any recount of this figure must skip comment lines**, or
+   83, 86, 86, 94, 94, 101 at `58b7953`, `f4402e5`, `9caf917`, `589db28`, `2360671`, `58bda4c`,
+   `99f18ec`, `1217cf9`, `6bff0d9`, `9b5e0e7`, `f8d0ebc`, `a8fc91a`. **Any recount of this figure must skip comment lines**, or
    better, be read off the audit's own `logInfo` line rather than reconstructed from source: the
    local full build at `9b5e0e7` printed `Audited 94 declarations; all axioms are permitted`, and
    that line is the figure's source of truth. The `ShellSawtooth` comment added with this merge
@@ -266,7 +287,7 @@ form); restated on the statement surface as `Target4MilestoneC` and accepted by
 the second-kernel comparator (nanoda). Axioms only `propext`, `Classical.choice`,
 `Quot.sound`, no `sorryAx`.
 
-**Statement-fidelity gaps closed after the corrigendum (2026-12-19).** The corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824) lists eight differences between the Lean statements and the paper text (its item C2). Four of them have since been closed in [`FidelityGaps.lean`](./FidelityGaps.lean), whose 13 declarations are part of the CI axiom audit (now 45 declarations):
+**Statement-fidelity gaps closed after the corrigendum (2026-12-19).** The corrigendum [Version 11.11.05](https://doi.org/10.5281/zenodo.25410824) lists eight differences between the Lean statements and the paper text (its item C2). Four of them have since been closed in [`FidelityGaps.lean`](./FidelityGaps.lean), whose 13 declarations are part of the CI axiom audit (45 declarations at the time; 101 at `a8fc91a`):
 
 | C2 item | Closed by |
 | --- | --- |

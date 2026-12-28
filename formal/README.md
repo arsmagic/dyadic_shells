@@ -21,12 +21,17 @@ states. An external human referee review has **not** been performed.
 ## Two levels of assurance
 
 1. **Second-kernel comparator (statement surface).** `MainResults.lean` is a Mathlib-only, definitions-only file
-   stating six claims; `Challenge.lean` states them with `sorry`; `Solution.lean` proves theorems of identical type.
+   stating **21 claims**; `Challenge.lean` states them with `sorry`; `Solution.lean` proves theorems of identical type.
    The comparator (`comparator.json`: nanoda second kernel, `lean4export`, `landrun` sandbox) checks the types
-   match, that only `propext`, `Classical.choice`, `Quot.sound` are used, and replays the proofs in nanoda. Its set:
-   `prop31` (Proposition 3.1 of v11.0.3), `prop41` (Proposition 4.1), `prop42` (Proposition 4.2),
-   `target4MilestoneA` (reduction to `N mod 8`; paper Lemma 8, Proposition 9), `target4MilestoneB`
-   (closed forms; paper Theorem 1) and `target4MilestoneC` (hyperbolic sieve; paper Theorem 3).
+   match, that only `propext`, `Classical.choice`, `Quot.sound` are used, and replays the proofs in nanoda. Its set
+   is six v11.0.3 / Target 4 names — `prop31` (Proposition 3.1 of v11.0.3), `prop41` (Proposition 4.1), `prop42`
+   (Proposition 4.2), `target4MilestoneA` (reduction to `N mod 8`; paper Lemma 8, Proposition 9), `target4MilestoneB`
+   (closed forms; paper Theorem 1), `target4MilestoneC` (hyperbolic sieve; paper Theorem 3) — and **fifteen Target A
+   names**: `shellCutoff`, `shellDefectVanishes`, `shellExclusivity`, `shellCountReflection`, `shellCountSplit`,
+   `shellOffsetsCard`, `shellCountClosed`, `shellCountClosedRR`, `shellCountTotalClosed`, `shellDeficitBound`,
+   `shellWindow`, `shellSawtooth`, `shellSawtoothReal`, `sawtoothBelowOne` and `sawtoothAbsLe`.
+   `shellSawtoothReal` was the first `Real` / `Int.ceil` statement the second kernel accepted; `sawtoothAbsLe`
+   carries the sharp bound `|f| ≤ 3/4` that the analytic arguments use as their trivial bound.
 2. **Kernel build and axiom audit.** All other results are compiled by the pinned Lean kernel and covered by
    `DyadicShells/AxiomAudit.lean` in CI, which prints the axioms of every listed declaration and fails on
    `sorryAx` or `ofReduceBool`. They are not part of the comparator set. 22 declarations not printed there are covered by `AxiomAuditExtra.lean` (output `axiom-audit-extra.txt`, run by the author, not in CI).
@@ -50,7 +55,14 @@ surface is the single short file `MainResults.lean`; for the rest, see the regis
 | `SparseBias.lean` | Propositions 13–15: low-bit gates, no finite gate for `N ≡ 1 (mod 8)` |
 | `SparseBiasAsymp.lean` | binomial ceiling and decay used by Proposition 16 |
 | `SparseFamily.lean` | Proposition 16 and Corollary 17: sparse-offset families |
-| `MainResults.lean`, `Challenge.lean`, `Solution.lean`, `PaperIndex.lean` | statement surface, comparator pair, type-checked alias map |
+| `ShellRange.lean` | Target A: the shell range `u, L, R ∈ (0, 2H)` and the exact cut-off at `√(2H)` |
+| `ShellCounts.lean` | Target A: exclusivity, reflection, split, the closed forms and the windows of the three same-form counts |
+| `ShellSawtooth.lean` | Target A: the real-valued sawtooth, the bridge from the counts to it, its values below `A = 1` and the sharp bound `|f| ≤ 3/4` |
+| `TwoAdicCoordinate.lean` | two-adic coordinate used by the Target A counting line |
+| `FidelityGaps.lean` | statement-fidelity gaps closed after the 11.11.05 corrigendum |
+| `AxiomAuditExtra.lean` | axiom audit of declarations not printed by `AxiomAudit.lean` (author-run, not in CI) |
+| `MainResults.lean`, `Challenge.lean`, `Solution.lean` | statement surface and comparator pair (21 names) |
+| `PaperIndex.lean` | type-checked alias map **for v11.0.3 and Target 4 only**, not an index of the Target A note |
 
 ## Scope
 
@@ -114,5 +126,14 @@ Mathlib to commit `0df444a…`.
 
 ## Open items
 
-None in Lean. No separate Zenodo DOI is assigned to the formalization files; they are cited through the paper. AI
+**None in Lean**, in the sense that every Lean file compiles with no `sorry` outside `Challenge.lean` and every
+audited declaration uses only permitted axioms. That is not completeness: **the analytic part of the Target A line
+is not formalised at all.** The evaluation of the sawtooth integrals and the three asymptotics built on them —
+the first-moment bias, the same-form second-moment deficit and the higher-power constant — are proved by hand
+only, and the pinned Mathlib has no `ζ` on `Re s ≤ 1` in a usable form and no development of fractional-part
+integrals. See section 2a of [`THEOREM_REGISTRY.md`](./THEOREM_REGISTRY.md) for what is and is not covered, and
+[`STATEMENT_FIDELITY.md`](./STATEMENT_FIDELITY.md) for the statement-by-statement correspondence, which is the
+one thing the axiom audit cannot certify.
+
+No separate Zenodo DOI is assigned to the formalization files; they are cited through the paper. AI
 assistance is disclosed; an independent human review of the source-to-code fidelity remains recommended.

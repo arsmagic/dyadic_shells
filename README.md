@@ -15,7 +15,7 @@ Zenodo record and lists all archived files, and — where available — commits 
 ## Versions
 
 The concept DOI **[10.5281/zenodo.20306132](https://doi.org/10.5281/zenodo.20306132)** always resolves to the newest
-version. The eleven releases of the cycle:
+version. The twelve releases of the cycle:
 
 | Version | Date | Record (version DOI) | Folder | Topic |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ direction from any entry point.
 README.md                 this index
 CITATION.cff              cite the series (concept DOI = always latest)
 versions/
-  v04.0/ … v11.11.04/      one folder per release
+  v04.0/ … v11.11.05/      one folder per release
     README.md             version metadata, DOI, and links to every file on Zenodo
     src/                  accompanying source code (where committed)
 Test logs/                heavy v11-era diagnostic test logs (reference)
