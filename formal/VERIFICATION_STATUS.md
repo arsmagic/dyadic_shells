@@ -70,10 +70,13 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    | `9b5e0e7` | sawtooth bridge, 27 Dec | 94 | 18 | `52162624766` / `52162624821` / `52162624799` |
    | `f8d0ebc` | statement surface, 28 Dec | 94 | 19 | `52198249773` / `52198249745` / `52198249784` |
 
-   *Corrections to this record, 27 December 2026.* The local full build of 8744 jobs was
-   performed at `2360671`; **no local full build has been run at `6bff0d9`**, where the evidence
-   for state 3 is the CI runs above. The pull-request builds green on the head of PR #31 were runs
-   `51978980916` and `51978980964`.
+   *Local full build.* Run at `f82eaec`, whose Lean sources and `comparator.json` are identical to
+   `f8d0ebc`: all default targets built, **8746 jobs**, no errors; the audit printed
+   `Audited 94 declarations; all axioms are permitted`, and `Challenge.lean` reported its nineteen
+   expected `sorry` warnings and no others. The 8744-job figure recorded earlier was taken at
+   `2360671` and is superseded. The pull-request builds green on the head of PR #31 were runs
+   `51978980916` and `51978980964`; the two merges of 27–28 December have push-triggered runs only,
+   as noted above.
 
    *A correction that was itself wrong, and how to avoid repeating it.* Commit `7150857` changed
    the figure at `2360671` from 82 to 86 and the current figure to 90, on the strength of a static
