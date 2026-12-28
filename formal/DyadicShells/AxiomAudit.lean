@@ -228,7 +228,17 @@ run_cmd do
     `DyadicShells.ShellSawtooth.ceil_sub_half,
     `DyadicShells.ShellSawtooth.sawtooth_eq_deficit,
     `DyadicShells.ShellSawtooth.sawtooth_of_Ioo,
-    `DyadicShells.ShellSawtooth.sawtooth_of_Ioc
+    `DyadicShells.ShellSawtooth.sawtooth_of_Ioc,
+    -- Target A: the sharp bound on the sawtooth and the shift reduction it
+    -- rests on. This is the trivial bound the analytic arguments use below
+    -- the cut, and the last property of f the kernel did not see.
+    `DyadicShells.ShellSawtooth.psi_add_int,
+    `DyadicShells.ShellSawtooth.psi_nonneg,
+    `DyadicShells.ShellSawtooth.psi_lt_one,
+    `DyadicShells.ShellSawtooth.sawtooth_shift,
+    `DyadicShells.ShellSawtooth.abs_one_sub_sub_psi_le,
+    `DyadicShells.ShellSawtooth.sawtooth_abs_le,
+    `DyadicShells.ShellSawtooth.sawtooth_five_halves
   ]
   for desired in wanted do
     let actual ← if env.contains desired then pure desired else do

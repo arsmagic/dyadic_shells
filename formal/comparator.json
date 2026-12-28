@@ -20,7 +20,9 @@
     "DyadicShellsStatements.shellDeficitBound",
     "DyadicShellsStatements.shellWindow",
     "DyadicShellsStatements.shellSawtooth",
-    "DyadicShellsStatements.shellSawtoothReal"
+    "DyadicShellsStatements.shellSawtoothReal",
+    "DyadicShellsStatements.sawtoothBelowOne",
+    "DyadicShellsStatements.sawtoothAbsLe"
   ],
   "definition_names": [],
   "permitted_axioms": [

@@ -120,4 +120,73 @@ theorem sawtooth_of_Ioc {A : ℝ} (h1 : 0 < A) (h2 : A ≤ 1 / 2) :
   push_cast
   ring
 
+/-- The ceiling defect is unchanged by an integer shift. -/
+theorem psi_add_int (x : ℝ) (n : ℤ) : psi (x + (n : ℝ)) = psi x := by
+  unfold psi
+  rw [Int.ceil_add_intCast]
+  push_cast
+  ring
+
+theorem psi_nonneg (x : ℝ) : 0 ≤ psi x := by
+  unfold psi; linarith [Int.le_ceil x]
+
+theorem psi_lt_one (x : ℝ) : psi x < 1 := by
+  unfold psi; linarith [Int.ceil_lt_add_one x]
+
+/-- The reduction that makes the sharp bound a one-variable question. Writing
+t for the first ceiling defect, the second argument differs from 1/2 - 2t by
+the integer 2 * ceil ((A-1)/2), so the whole sawtooth is a function of t alone. -/
+theorem sawtooth_shift (A : ℝ) :
+    sawtooth A = 1 - psi ((A - 1) / 2) - psi (1 / 2 - 2 * psi ((A - 1) / 2)) := by
+  have hshift : A - 1 / 2
+      = (1 / 2 - 2 * psi ((A - 1) / 2)) + ((2 * ⌈(A - 1) / 2⌉ : ℤ) : ℝ) := by
+    unfold psi
+    push_cast
+    ring
+  unfold sawtooth
+  rw [hshift, psi_add_int]
+
+/-- The reduced form, bounded by cases on t. The three branches are the linear
+pieces of slope -3: on [0,1/4) the value is 1/2 - 3t, on [1/4,3/4) it is
+3/2 - 3t, and on [3/4,1) it is 5/2 - 3t. The maximum 3/4 is at t = 1/4; below,
+-3/4 is approached and not attained. -/
+theorem abs_one_sub_sub_psi_le {t : ℝ} (h0 : 0 ≤ t) (h1 : t < 1) :
+    |1 - t - psi (1 / 2 - 2 * t)| ≤ 3 / 4 := by
+  rw [abs_le]
+  rcases le_or_gt (1 / 4 : ℝ) t with h | h
+  · rcases le_or_gt (3 / 4 : ℝ) t with h2 | h2
+    · have e : ⌈(1 / 2 - 2 * t : ℝ)⌉ = (-1 : ℤ) := by
+        rw [Int.ceil_eq_iff]; push_cast; constructor <;> linarith
+      have hv : psi (1 / 2 - 2 * t) = 2 * t - 3 / 2 := by
+        unfold psi; rw [e]; push_cast; ring
+      rw [hv]; constructor <;> linarith
+    · have e : ⌈(1 / 2 - 2 * t : ℝ)⌉ = (0 : ℤ) := by
+        rw [Int.ceil_eq_iff]; push_cast; constructor <;> linarith
+      have hv : psi (1 / 2 - 2 * t) = 2 * t - 1 / 2 := by
+        unfold psi; rw [e]; push_cast; ring
+      rw [hv]; constructor <;> linarith
+  · have e : ⌈(1 / 2 - 2 * t : ℝ)⌉ = (1 : ℤ) := by
+      rw [Int.ceil_eq_iff]; push_cast; constructor <;> linarith
+    have hv : psi (1 / 2 - 2 * t) = 1 / 2 + 2 * t := by
+      unfold psi; rw [e]; push_cast; ring
+    rw [hv]; constructor <;> linarith
+
+/-- **The sharp bound.** This is the trivial bound the analytic arguments use
+below the polylogarithmic cut, and it was the last property of f that the
+kernel did not see. -/
+theorem sawtooth_abs_le (A : ℝ) : |sawtooth A| ≤ 3 / 4 := by
+  rw [sawtooth_shift A]
+  exact abs_one_sub_sub_psi_le (psi_nonneg _) (psi_lt_one _)
+
+/-- Sharpness above: the bound is attained at the half-integers congruent to
+1/2 mod 2, of which 5/2 is one. -/
+theorem sawtooth_five_halves : sawtooth (5 / 2 : ℝ) = 3 / 4 := by
+  have e1 : ⌈((5 : ℝ) / 2 - 1) / 2⌉ = (1 : ℤ) := by
+    rw [Int.ceil_eq_iff]; push_cast; constructor <;> norm_num
+  have e2 : ⌈(5 : ℝ) / 2 - 1 / 2⌉ = (2 : ℤ) := by
+    rw [Int.ceil_eq_iff]; push_cast; constructor <;> norm_num
+  rw [sawtooth_eq_ceils, e1, e2]
+  push_cast
+  norm_num
+
 end DyadicShells.ShellSawtooth

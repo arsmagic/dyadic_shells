@@ -100,3 +100,13 @@ theorem DyadicShellsStatements.shellSawtooth :
 theorem DyadicShellsStatements.shellSawtoothReal :
     DyadicShellsStatements.ShellSawtoothReal := by
   sorry
+
+/-- Target A: the sawtooth below A = 1, both branches. -/
+theorem DyadicShellsStatements.sawtoothBelowOne :
+    DyadicShellsStatements.SawtoothBelowOne := by
+  sorry
+
+/-- Target A: the sharp bound on the sawtooth, with its witness. -/
+theorem DyadicShellsStatements.sawtoothAbsLe :
+    DyadicShellsStatements.SawtoothAbsLe := by
+  sorry

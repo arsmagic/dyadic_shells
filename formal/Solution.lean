@@ -101,3 +101,13 @@ theorem DyadicShellsStatements.shellSawtooth :
 theorem DyadicShellsStatements.shellSawtoothReal :
     DyadicShellsStatements.ShellSawtoothReal :=
   fun _ _ hH hM => DyadicShells.ShellSawtooth.sawtooth_eq_deficit hH hM
+
+theorem DyadicShellsStatements.sawtoothBelowOne :
+    DyadicShellsStatements.SawtoothBelowOne :=
+  ⟨fun _ h1 h2 => DyadicShells.ShellSawtooth.sawtooth_of_Ioo h1 h2,
+   fun _ h1 h2 => DyadicShells.ShellSawtooth.sawtooth_of_Ioc h1 h2⟩
+
+theorem DyadicShellsStatements.sawtoothAbsLe :
+    DyadicShellsStatements.SawtoothAbsLe :=
+  ⟨DyadicShells.ShellSawtooth.sawtooth_abs_le,
+   DyadicShells.ShellSawtooth.sawtooth_five_halves⟩

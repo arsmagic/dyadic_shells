@@ -251,4 +251,18 @@ def ShellSawtoothReal : Prop :=
     Sawtooth ((H : ℝ) / (M : ℝ))
       = 3 * (H : ℝ) / (2 * (M : ℝ)) - ((CountUU M H + CountLL M H + CountRR M H : ℕ) : ℝ)
 
+/-- **The sawtooth below `A = 1`.** Both branches, over the reals. The
+first-moment reduction needs these because its cut-off is at `sqrt (2H)`, not
+`sqrt H`, so the integral reaches `A = 1/2`; they were proved but sat off the
+statement surface, where the second kernel does not see them. -/
+def SawtoothBelowOne : Prop :=
+  (∀ A : ℝ, 1 / 2 < A → A < 1 → Sawtooth A = 3 * A / 2 - 1)
+    ∧ (∀ A : ℝ, 0 < A → A ≤ 1 / 2 → Sawtooth A = 3 * A / 2)
+
+/-- **The sharp bound on the sawtooth**, with its witness above. Every analytic
+argument over this sawtooth uses `|f| <= 3/4` as its trivial bound below the
+polylogarithmic cut; until now that bound was prose only. -/
+def SawtoothAbsLe : Prop :=
+  (∀ A : ℝ, |Sawtooth A| ≤ 3 / 4) ∧ Sawtooth (5 / 2 : ℝ) = 3 / 4
+
 end DyadicShellsStatements
