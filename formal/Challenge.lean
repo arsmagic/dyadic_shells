@@ -95,3 +95,8 @@ theorem DyadicShellsStatements.shellWindow :
 theorem DyadicShellsStatements.shellSawtooth :
     DyadicShellsStatements.ShellSawtooth := by
   sorry
+
+/-- Target A: the same deficit over the reals, with the ceiling defects themselves. -/
+theorem DyadicShellsStatements.shellSawtoothReal :
+    DyadicShellsStatements.ShellSawtoothReal := by
+  sorry
