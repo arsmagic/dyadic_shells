@@ -34,20 +34,26 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    section 2a of `THEOREM_REGISTRY.md`; eight of the note's eleven numbered statements are machine-checked,
    two (A.9 and A.10) are proved by hand, and A.11 was withdrawn; none is open.
 
-   *Verification record for state 3.* Verified at `9b5e0e7` (merge of `formal/shell-sawtooth-bridge`, 27 December 2026), Lean v4.33.1,
+   *Verification record for state 3.* Verified at `f8d0ebc` (merge of `formal/sawtooth-statement-surface`, 28 December 2026), Lean v4.33.1,
    Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. That is the last commit which changed Lean sources
    or the comparator; documentation-only commits after it do not change state 3, and the next code merge
    requires a new record. In-repo axiom audit: **94 declarations, all axioms permitted** (`propext`,
    `Classical.choice`, `Quot.sound` subsets only); no `sorryAx`, `ofReduceBool` or `native_decide`. Second-kernel
-   comparator: **18 theorem names** in `comparator.json`, matched by eighteen `sorry` statements in
-   `Challenge.lean` and eighteen proofs in `Solution.lean` — unchanged by this merge, which added
-   proofs but not statement-surface claims; wiring the eight new declarations onto the surface is a
-   separate pass. CI at `9b5e0e7` itself (push to `main`): Lean formal verification run
-   `52162624766`, second-kernel comparator run `52162624821` (`lean4export` + `nanoda`, run under
-   `landrun`), No-LaTeX-sources run `52162624799` — all three successful. This merge was made
-   locally with `--no-ff` rather than through a GitHub pull request, so it has push-triggered runs
-   only; earlier rows in the trail below also cite pull-request builds. The code and the kernel are
-   the same either way.
+   comparator: **19 theorem names** in `comparator.json`, matched by nineteen `sorry` statements in
+   `Challenge.lean` and nineteen proofs in `Solution.lean`. CI at `f8d0ebc` itself (push to
+   `main`): Lean formal verification run `52198249773`, second-kernel comparator run `52198249745`
+   (`lean4export` + `nanoda`, run under `landrun`), No-LaTeX-sources run `52198249784` — all three
+   successful.
+
+   *What the nineteenth name adds.* `ShellSawtoothReal` is **the first real-valued statement to
+   reach the comparator surface**: the other eighteen are statements about `ℕ` and `ZMod`, so until
+   this merge the second kernel had never been handed `Real`, `Int.ceil` or the classical choice in
+   `FloorRing ℝ`. A green `lake build` says nothing about this, since it exercises Lean's own
+   kernel; the comparator run above is the evidence that `nanoda` accepts the construction.
+
+   *On pull requests.* The last two merges were made locally with `--no-ff` rather than through a
+   GitHub pull request, so they have push-triggered runs only; earlier rows in the trail below also
+   cite pull-request builds. The code and the kernel are the same either way.
 
    *How `main` got here.* Every commit below was pushed to `main` and carries three successful
    push-triggered runs (Lean formal verification / second-kernel comparator / No-LaTeX-sources).
@@ -62,6 +68,7 @@ Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. **That pin is a historical s
    | `1217cf9` | #34, 27 Dec | 86 | 18 | `52121302788` / `52121302919` / `52121302858` |
    | `6bff0d9` | #35, 27 Dec | 86 | 18 | `52133193927` / `52133193821` / `52133193830` |
    | `9b5e0e7` | sawtooth bridge, 27 Dec | 94 | 18 | `52162624766` / `52162624821` / `52162624799` |
+   | `f8d0ebc` | statement surface, 28 Dec | 94 | 19 | `52198249773` / `52198249745` / `52198249784` |
 
    *Corrections to this record, 27 December 2026.* The local full build of 8744 jobs was
    performed at `2360671`; **no local full build has been run at `6bff0d9`**, where the evidence
